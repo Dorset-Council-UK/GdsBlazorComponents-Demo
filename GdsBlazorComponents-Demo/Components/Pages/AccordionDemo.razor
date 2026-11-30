@@ -1,4 +1,5 @@
 @page "/accordion"
+@rendermode InteractiveServer
 
 <PageTitle>Accordion - GDS Components Demo</PageTitle>
 
@@ -6,25 +7,130 @@
 
 <GdsHeading Level="1">Accordion</GdsHeading>
 
-<GdsWarning Text="This component is not yet ready for use in production." />
-
 <p class="govuk-body">
     The accordion component lets users show and hide sections of related content on a page.
 </p>
 
-<GdsHeading Level="2">Example</GdsHeading>
+<GdsHeading Level="2">Basic example</GdsHeading>
 
-<GdsAccordion Id="accordion-test">
-    <GdsAccordionSection>
-        <Header>Writing well for the web</Header>
+<GdsAccordion Id="accordion-example-1">
+    <GdsAccordionSection SectionTitle="Writing well for the web" AccordionHeadingLevel="3">
         <Content>
             <p class="govuk-body">This is the content for Writing well for the web.</p>
         </Content>
     </GdsAccordionSection>
-    <GdsAccordionSection>
-        <Header>Writing well for specialists</Header>
+    <GdsAccordionSection SectionTitle="Writing well for specialists" AccordionHeadingLevel="3">
         <Content>
             <p class="govuk-body">This is the content for Writing well for specialists.</p>
         </Content>
     </GdsAccordionSection>
 </GdsAccordion>
+
+<details class="govuk-details">
+    <summary class="govuk-details__summary">
+        <span class="govuk-details__summary-text">
+            View code example
+        </span>
+    </summary>
+    <pre><code>@AccordionExample1</code></pre>
+</details>
+
+<GdsHeading Level="2">Example with summary text</GdsHeading>
+
+<GdsAccordion Id="accordion-example-2">
+    <GdsAccordionSection SectionTitle="Writing well for the web" AccordionHeadingLevel="3" SummaryText="This is some summary text">
+        <Content>
+            <p class="govuk-body">This is the content for Writing well for the web.</p>
+        </Content>
+    </GdsAccordionSection>
+    <GdsAccordionSection SectionTitle="Writing well for specialists" AccordionHeadingLevel="3" SummaryText="This is also some summary text">
+        <Content>
+            <p class="govuk-body">This is the content for Writing well for specialists.</p>
+        </Content>
+    </GdsAccordionSection>
+</GdsAccordion>
+
+<details class="govuk-details">
+    <summary class="govuk-details__summary">
+        <span class="govuk-details__summary-text">
+            View code example
+        </span>
+    </summary>
+    <pre><code>@AccordionExample2</code></pre>
+</details>
+
+<GdsHeading Level="2">Example pre-opened section</GdsHeading>
+
+<GdsAccordion Id="accordion-example-3">
+    <GdsAccordionSection SectionTitle="Writing well for the web" AccordionHeadingLevel="3" SummaryText="This section is pre-opened" IsExpanded="true">
+        <Content>
+            <p class="govuk-body">This is the content for Writing well for the web.</p>
+        </Content>
+    </GdsAccordionSection>
+    <GdsAccordionSection SectionTitle="Writing well for specialists" AccordionHeadingLevel="3" SummaryText="This is also some summary text">
+        <Content>
+            <p class="govuk-body">This is the content for Writing well for specialists.</p>
+        </Content>
+    </GdsAccordionSection>
+</GdsAccordion>
+
+<details class="govuk-details">
+    <summary class="govuk-details__summary">
+        <span class="govuk-details__summary-text">
+            View code example
+        </span>
+    </summary>
+    <pre><code>@AccordionExample3</code></pre>
+</details>
+
+<GdsHeading Level="2">Further reading</GdsHeading>
+<p><GdsLink Href="https://design-system.service.gov.uk/components/accordion/">GOV.UK Design System Documentation for Accordion</GdsLink></p>
+
+
+@code{
+    private string AccordionExample1 = """
+<GdsAccordion Id="accordion-example-1">
+    <GdsAccordionSection SectionTitle="Writing well for the web" AccordionHeadingLevel="3">
+        <Content>
+            <p class="govuk-body">This is the content for Writing well for the web.</p>
+        </Content>
+    </GdsAccordionSection>
+    <GdsAccordionSection SectionTitle="Writing well for specialists" AccordionHeadingLevel="3">
+        <Content>
+            <p class="govuk-body">This is the content for Writing well for specialists.</p>
+        </Content>
+    </GdsAccordionSection>
+</GdsAccordion>
+""";
+
+    private string AccordionExample2 = """
+<GdsAccordion Id="accordion-example-2">
+    <GdsAccordionSection SectionTitle="Writing well for the web" AccordionHeadingLevel="3" SummaryText="This is some summary text">
+        <Content>
+            <p class="govuk-body">This is the content for Writing well for the web.</p>
+        </Content>
+    </GdsAccordionSection>
+    <GdsAccordionSection SectionTitle="Writing well for specialists" AccordionHeadingLevel="3" SummaryText="This is also some summary text">
+        <Content>
+            <p class="govuk-body">This is the content for Writing well for specialists.</p>
+        </Content>
+    </GdsAccordionSection>
+</GdsAccordion>
+""";
+
+    private string AccordionExample3 = """
+<GdsAccordion Id="accordion-example-3">
+    <GdsAccordionSection SectionTitle="Writing well for the web" AccordionHeadingLevel="3" SummaryText="This section is pre-opened" IsExpanded="true">
+        <Content>
+            <p class="govuk-body">This is the content for Writing well for the web.</p>
+        </Content>
+    </GdsAccordionSection>
+    <GdsAccordionSection SectionTitle="Writing well for specialists" AccordionHeadingLevel="3" SummaryText="This is also some summary text">
+        <Content>
+            <p class="govuk-body">This is the content for Writing well for specialists.</p>
+        </Content>
+    </GdsAccordionSection>
+</GdsAccordion>
+""";
+
+}

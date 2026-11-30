@@ -11,7 +11,7 @@
 
   <!--
   <ItemGroup>
-    <PackageReference Include="Dorset-Council-UK.GdsBlazorComponents" Version="4.3.0" />
+    <PackageReference Include="Dorset-Council-UK.GdsBlazorComponents" Version="5.0.0-alpha.1" />
   </ItemGroup>
   -->
 
