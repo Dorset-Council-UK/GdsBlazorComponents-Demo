@@ -1,4 +1,5 @@
-﻿@inherits LayoutComponentBase
+﻿@using System.Reflection
+@inherits LayoutComponentBase
 @inject NavigationManager NavigationManager
 
 <GdsSkipLink Href="@GetSkipLinkHref()" />
@@ -27,11 +28,22 @@
     <Meta>
     <div class="govuk-footer__meta-item govuk-footer__meta-item--grow">
         <GdsLink class="govuk-footer__link govuk-link-image" Href="https://github.com/Dorset-Council-UK/" title="Go to the Dorset Council GitHub repository">
-            <img src="https://gistaticprod.blob.core.windows.net/static/logos/dorset-council/dc_logo_colour_with_clearance.svg" alt="Dorset Council Logo" height="150">
+            <img src="https://gistaticprod.blob.core.windows.net/static/logos/dorset-council/Dorset%20council%20logo_colour.svg" alt="Dorset Council Logo" height="80">
         </GdsLink>
     </div>
     <div class="govuk-footer__meta-item">
-        <div>Copyright &copy; @(DateTimeOffset.UtcNow.Year) Dorset Council and other contributors</div>
+        <ul class="govuk-list govuk-!-margin-bottom-0">
+            <li>
+                Copyright &copy; @(DateTimeOffset.UtcNow.Year) Dorset Council and other contributors
+            </li>
+            <li>
+                Uses <GdsLink Href="https://github.com/Dorset-Council-UK/GdsBlazorComponents">GdsBlazorComponents @GetLibraryVersion()</GdsLink>
+            </li>
+            <li>
+                Powered by <GdsLink Href="https://dot.net">.NET @System.Environment.Version</GdsLink>
+            </li>
+
+        </ul>
     </div>
     </Meta>
 </GdsFooter>
@@ -47,6 +59,21 @@
     [Inject]
     private IWebHostEnvironment Env { get; set; } = default!;
 
+    private string GetLibraryVersion()
+    {
+        var version = typeof(GdsBlazorComponents.GdsAccordion).Assembly
+            .GetCustomAttribute<AssemblyInformationalVersionAttribute>()
+            ?.InformationalVersion;
+
+        if (string.IsNullOrWhiteSpace(version))
+            return string.Empty;
+
+        var metadataIndex = version.IndexOf('+');
+        if (metadataIndex >= 0)
+            version = version[..metadataIndex];
+
+        return $"v{version}";
+    }
     private string GetSkipLinkHref()
     {
         var currentUri = new Uri(NavigationManager.Uri);
