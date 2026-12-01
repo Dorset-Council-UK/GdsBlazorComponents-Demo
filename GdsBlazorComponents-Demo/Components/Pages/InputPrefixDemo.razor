@@ -1,0 +1,110 @@
+@page "/input-prefix"
+@rendermode InteractiveServer
+
+<PageTitle>Input prefix - GDS Components Demo</PageTitle>
+
+<GdsBackLink Href="/"></GdsBackLink>
+
+<GdsHeading Level="1">Input prefix</GdsHeading>
+
+<p class="govuk-body">
+    Use the prefix component to help users enter things like currencies and measurements.
+</p>
+
+<EditForm EditContext="editContext" OnSubmit="@OnSubmit" FormName="InputPrefixDemo">
+    <DataAnnotationsValidator />
+    <GdsErrorSummary />
+
+    <GdsHeading Level="2">Prefix example</GdsHeading>
+    
+    <GdsFormGroup>
+        <GdsLabel Text="What is the cost in pounds?" />
+        <GdsInputWrapper>
+            <GdsInputPrefix>£</GdsInputPrefix>
+            <GdsInputText @bind-Value=model.CostInPounds class="govuk-input govuk-input--width-5" spellcheck="false" />
+        </GdsInputWrapper>
+    </GdsFormGroup>
+
+    <details class="govuk-details">
+        <summary class="govuk-details__summary">
+            <span class="govuk-details__summary-text">
+                View code example
+            </span>
+        </summary>
+        <pre><code>@ExamplePrefix</code></pre>
+    </details>
+
+    <GdsHeading Level="2">Prefix and suffix example</GdsHeading>
+
+    <GdsFormGroup>
+        <GdsLabel Text="What is the cost per item, in pounds?" />
+        <GdsInputWrapper>
+            <GdsInputPrefix>£</GdsInputPrefix>
+            <GdsInputText @bind-Value=model.CostPerItemInPounds class="govuk-input govuk-input--width-5" spellcheck="false" />
+            <GdsInputSuffix>per item</GdsInputSuffix>
+        </GdsInputWrapper>
+    </GdsFormGroup>
+
+    <details class="govuk-details">
+        <summary class="govuk-details__summary">
+            <span class="govuk-details__summary-text">
+                View code example
+            </span>
+        </summary>
+        <pre><code>@ExamplePrefixAndSuffix</code></pre>
+    </details>
+
+    <GdsButton IsSubmit PreventDoubleClick Text="Validate" />
+</EditForm>
+
+
+@code {
+    private InputPrefixModel model = new();
+    private EditContext? editContext;
+
+    protected override void OnInitialized()
+    {
+        if (editContext is null)
+        {
+            editContext = new(model);
+            editContext.SetFieldCssClassProvider(new GdsFieldCssClassProvider());
+        }
+    }
+
+    private void OnSubmit()
+    {
+        editContext?.Validate();
+    }
+
+    public class InputPrefixModel
+    {
+        [Required(ErrorMessage = "Enter the cost in pounds")]
+        [GdsFieldErrorClass(GdsFieldTypes.Input)]
+        public string? CostInPounds { get; set; }
+
+        [Required(ErrorMessage = "Enter the cost per item in pounds")]
+        [GdsFieldErrorClass(GdsFieldTypes.Input)]
+        public string? CostPerItemInPounds { get; set; }
+    }
+
+    private string ExamplePrefix = """
+<GdsFormGroup>
+    <GdsLabel Text="What is the cost in pounds?" />
+    <GdsInputWrapper>
+        <GdsInputPrefix>£</GdsInputPrefix>
+        <GdsInputText @bind-Value=Model.CostInPounds class="govuk-input govuk-input--width-5" spellcheck="false" />
+    </GdsInputWrapper>
+</GdsFormGroup>
+""";
+
+    private string ExamplePrefixAndSuffix = """
+<GdsFormGroup>
+    <GdsLabel Text="What is the cost per item, in pounds?" />
+    <GdsInputWrapper>
+        <GdsInputPrefix>£</GdsInputPrefix>
+        <GdsInputText @bind-Value=Model.CostPerItemInPounds class="govuk-input govuk-input--width-5" spellcheck="false" />
+        <GdsInputSuffix>per item</GdsInputSuffix>
+    </GdsInputWrapper>
+</GdsFormGroup>
+""";
+}
