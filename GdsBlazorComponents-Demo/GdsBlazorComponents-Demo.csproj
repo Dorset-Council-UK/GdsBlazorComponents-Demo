@@ -10,7 +10,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Dorset-Council-UK.GdsBlazorComponents" Version="5.0.0-alpha.1" />
+    <PackageReference Include="Dorset-Council-UK.GdsBlazorComponents" Version="5.0.0-alpha.2" />
   </ItemGroup>
 
 </Project>
