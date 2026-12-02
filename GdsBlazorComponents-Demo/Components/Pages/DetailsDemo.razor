@@ -1,0 +1,32 @@
+@page "/details"
+@rendermode InteractiveServer
+
+<PageTitle>Details - GDS Components Demo</PageTitle>
+
+<GdsBackLink Href="/"></GdsBackLink>
+
+<GdsHeading Level="1">Details</GdsHeading>
+
+<p class="govuk-body">
+    Make a page easier to scan by letting users reveal more detailed information only if they need it.
+</p>
+
+<GdsHeading Level="2">Example</GdsHeading>
+
+<GdsDetails SummaryText="Help with nationality">
+    We need to know your nationality so we can work out which elections you’re entitled to vote in.
+    If you cannot provide your nationality, you’ll have to send copies of identity documents through the post.
+</GdsDetails>
+
+<GdsDetails SummaryText="View code example">
+    <pre class="govuk-!-margin-0"><code>@DetailsExample</code></pre>
+</GdsDetails>
+
+@code {
+    private string DetailsExample = """
+<GdsDetails SummaryText="Help with nationality">
+    We need to know your nationality so we can work out which elections you’re entitled to vote in.
+    If you cannot provide your nationality, you’ll have to send copies of identity documents through the post.
+</GdsDetails>
+""";
+}
