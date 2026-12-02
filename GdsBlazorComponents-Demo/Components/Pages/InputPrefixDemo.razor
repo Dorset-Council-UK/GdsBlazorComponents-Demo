@@ -19,6 +19,7 @@
     
     <GdsFormGroup>
         <GdsLabel Text="What is the cost in pounds?" />
+        <GdsErrorMessage />
         <GdsInputWrapper>
             <GdsInputPrefix>£</GdsInputPrefix>
             <GdsInputText @bind-Value=model.CostInPounds class="govuk-input govuk-input--width-5" spellcheck="false" />
@@ -38,6 +39,7 @@
 
     <GdsFormGroup>
         <GdsLabel Text="What is the cost per item, in pounds?" />
+        <GdsErrorMessage />
         <GdsInputWrapper>
             <GdsInputPrefix>£</GdsInputPrefix>
             <GdsInputText @bind-Value=model.CostPerItemInPounds class="govuk-input govuk-input--width-5" spellcheck="false" />
