@@ -1,0 +1,65 @@
+@page "/service-navigation"
+@rendermode InteractiveServer
+
+<PageTitle>Service navigation - GDS Components Demo</PageTitle>
+
+<GdsBackLink Href="/"></GdsBackLink>
+
+<GdsHeading Level="1">Service navigation</GdsHeading>
+
+<p class="govuk-body">
+    Service navigation helps users understand that they're using your service and lets them navigate around your service.
+</p>
+
+<GdsHeading Level="2">Example</GdsHeading>
+
+<GdsServiceNavigation Description="Service information">
+    <GdsServiceNavigationItems Id="service-navigation" Description="Service navigation">
+        <GdsServiceNavigationItem Href="@NavigationManager.Uri">Item 1</GdsServiceNavigationItem>
+        <GdsServiceNavigationItem Href="@($"{NavigationManager.Uri}#item2")">Item 2</GdsServiceNavigationItem>
+        <GdsServiceNavigationItem Href="@($"{NavigationManager.Uri}#item3")">Item 3</GdsServiceNavigationItem>
+    </GdsServiceNavigationItems>
+</GdsServiceNavigation>
+
+<GdsDetails SummaryText="View code example" AdditionalCssClasses="govuk-!-margin-top-5">
+    <pre class="govuk-!-margin-0"><code>@Example1</code></pre>
+</GdsDetails>
+
+<GdsHeading Level="2">Example with service name</GdsHeading>
+
+<GdsServiceNavigation Description="Service information">
+    <GdsServiceNavigationServiceName Href="#">Service name</GdsServiceNavigationServiceName>
+    <GdsServiceNavigationItems Id="service-navigation" Description="Service navigation">
+        <GdsServiceNavigationItem Href="@NavigationManager.Uri">Item 1</GdsServiceNavigationItem>
+        <GdsServiceNavigationItem Href="@($"{NavigationManager.Uri}#item2")">Item 2</GdsServiceNavigationItem>
+        <GdsServiceNavigationItem Href="@($"{NavigationManager.Uri}#item3")">Item 3</GdsServiceNavigationItem>
+    </GdsServiceNavigationItems>
+</GdsServiceNavigation>
+
+<GdsDetails SummaryText="View code example" AdditionalCssClasses="govuk-!-margin-top-5">
+    <pre class="govuk-!-margin-0"><code>@Example2</code></pre>
+</GdsDetails>
+
+@code {
+    [Inject]
+    private NavigationManager NavigationManager { get; set; } = default!;
+
+    private string Example1 = """
+<GdsServiceNavigation Description="Service information">
+    <GdsServiceNavigationItems Id="service-navigation" Description="Service navigation">
+        <GdsServiceNavigationItem Href="#item1">Item 1</GdsServiceNavigationItem>
+        <GdsServiceNavigationItem Href="#item2" IsCurrent>Item 2</GdsServiceNavigationItem>
+    </GdsServiceNavigationItems>
+</GdsServiceNavigation>
+""";
+
+    private string Example2 = """
+<GdsServiceNavigation Description="Service information">
+    <GdsServiceNavigationServiceName Href="#">Service name</GdsServiceNavigationServiceName>
+    <GdsServiceNavigationItems Id="service-navigation" Description="Service navigation">
+        <GdsServiceNavigationItem Href="#item1">Item 1</GdsServiceNavigationItem>
+        <GdsServiceNavigationItem Href="#item2" IsCurrent>Item 2</GdsServiceNavigationItem>
+    </GdsServiceNavigationItems>
+</GdsServiceNavigation>
+""";
+}
