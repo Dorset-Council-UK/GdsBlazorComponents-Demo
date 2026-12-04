@@ -26,14 +26,9 @@
         </GdsInputWrapper>
     </GdsFormGroup>
 
-    <details class="govuk-details">
-        <summary class="govuk-details__summary">
-            <span class="govuk-details__summary-text">
-                View code example
-            </span>
-        </summary>
-        <pre><code>@ExampleKilograms</code></pre>
-    </details>
+    <GdsDetails SummaryText="View code example">
+        <pre class="govuk-!-margin-0"><code>@ExampleKilograms</code></pre>
+    </GdsDetails>
 
     <GdsHeading Level="2">Prefix and suffix example</GdsHeading>
 
@@ -47,14 +42,9 @@
         </GdsInputWrapper>
     </GdsFormGroup>
 
-    <details class="govuk-details">
-        <summary class="govuk-details__summary">
-            <span class="govuk-details__summary-text">
-                View code example
-            </span>
-        </summary>
-        <pre><code>@ExamplePrefixAndSuffix</code></pre>
-    </details>
+    <GdsDetails SummaryText="View code example">
+        <pre class="govuk-!-margin-0"><code>@ExamplePrefixAndSuffix</code></pre>
+    </GdsDetails>
 
     <GdsButton IsSubmit PreventDoubleClick Text="Validate" />
 </EditForm>
