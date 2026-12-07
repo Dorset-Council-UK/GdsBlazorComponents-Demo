@@ -15,9 +15,10 @@
 
 <GdsServiceNavigation Description="Service information">
     <GdsServiceNavigationItems Id="service-navigation" Description="Service navigation">
-        <GdsServiceNavigationItem Href="@NavigationManager.Uri">Item 1</GdsServiceNavigationItem>
-        <GdsServiceNavigationItem Href="@($"{NavigationManager.Uri}#item2")">Item 2</GdsServiceNavigationItem>
-        <GdsServiceNavigationItem Href="@($"{NavigationManager.Uri}#item3")">Item 3</GdsServiceNavigationItem>
+        <GdsServiceNavigationItem rel="external" autocapitalize="off" class="HELLO">Item 1</GdsServiceNavigationItem>
+        <GdsServiceNavigationItem href="@($"{NavigationManager.BaseUri}service-navigation")" rel="external" autocapitalize="off" class="HELLO">Item 1</GdsServiceNavigationItem>
+        <GdsServiceNavigationItem href="@($"{NavigationManager.BaseUri}service-navigation#item2")">Item 2</GdsServiceNavigationItem>
+        <GdsServiceNavigationItem href="@($"{NavigationManager.BaseUri}service-navigation#item3")">Item 3</GdsServiceNavigationItem>
     </GdsServiceNavigationItems>
 </GdsServiceNavigation>
 
@@ -28,11 +29,11 @@
 <GdsHeading Level="2">Example with service name</GdsHeading>
 
 <GdsServiceNavigation Description="Service information">
-    <GdsServiceNavigationServiceName Href="#">Service name</GdsServiceNavigationServiceName>
+    <GdsServiceNavigationServiceName href="@NavigationManager.BaseUri">Service name</GdsServiceNavigationServiceName>
     <GdsServiceNavigationItems Id="service-navigation" Description="Service navigation">
-        <GdsServiceNavigationItem Href="@NavigationManager.Uri">Item 1</GdsServiceNavigationItem>
-        <GdsServiceNavigationItem Href="@($"{NavigationManager.Uri}#item2")">Item 2</GdsServiceNavigationItem>
-        <GdsServiceNavigationItem Href="@($"{NavigationManager.Uri}#item3")">Item 3</GdsServiceNavigationItem>
+        <GdsServiceNavigationItem href="@($"{NavigationManager.BaseUri}service-navigation")">Item 1</GdsServiceNavigationItem>
+        <GdsServiceNavigationItem href="@($"{NavigationManager.BaseUri}service-navigation#item2")">Item 2</GdsServiceNavigationItem>
+        <GdsServiceNavigationItem href="@($"{NavigationManager.BaseUri}service-navigation#item3")">Item 3</GdsServiceNavigationItem>
     </GdsServiceNavigationItems>
 </GdsServiceNavigation>
 
@@ -47,18 +48,20 @@
     private string Example1 = """
 <GdsServiceNavigation Description="Service information">
     <GdsServiceNavigationItems Id="service-navigation" Description="Service navigation">
-        <GdsServiceNavigationItem Href="#item1">Item 1</GdsServiceNavigationItem>
-        <GdsServiceNavigationItem Href="#item2" IsCurrent>Item 2</GdsServiceNavigationItem>
+        <GdsServiceNavigationItem href="@($"{NavigationManager.BaseUri}service-navigation")">Item 1</GdsServiceNavigationItem>
+        <GdsServiceNavigationItem href="@($"{NavigationManager.BaseUri}service-navigation#item2")">Item 2</GdsServiceNavigationItem>
+        <GdsServiceNavigationItem href="@($"{NavigationManager.BaseUri}service-navigation#item3")">Item 3</GdsServiceNavigationItem>
     </GdsServiceNavigationItems>
 </GdsServiceNavigation>
 """;
 
     private string Example2 = """
 <GdsServiceNavigation Description="Service information">
-    <GdsServiceNavigationServiceName Href="#">Service name</GdsServiceNavigationServiceName>
+    <GdsServiceNavigationServiceName href="@NavigationManager.BaseUri">Service name</GdsServiceNavigationServiceName>
     <GdsServiceNavigationItems Id="service-navigation" Description="Service navigation">
-        <GdsServiceNavigationItem Href="#item1">Item 1</GdsServiceNavigationItem>
-        <GdsServiceNavigationItem Href="#item2" IsCurrent>Item 2</GdsServiceNavigationItem>
+        <GdsServiceNavigationItem href="@($"{NavigationManager.BaseUri}service-navigation")">Item 1</GdsServiceNavigationItem>
+        <GdsServiceNavigationItem href="@($"{NavigationManager.BaseUri}service-navigation#item2")">Item 2</GdsServiceNavigationItem>
+        <GdsServiceNavigationItem href="@($"{NavigationManager.BaseUri}service-navigation#item3")">Item 3</GdsServiceNavigationItem>
     </GdsServiceNavigationItems>
 </GdsServiceNavigation>
 """;
