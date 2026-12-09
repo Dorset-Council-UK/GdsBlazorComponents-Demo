@@ -30,8 +30,7 @@
 
 <GdsHeading Level="2">Example with service name</GdsHeading>
 
-<GdsServiceNavigation Description="Service information">
-    <GdsServiceNavigationServiceName href="@($"{NavigationManager.BaseUri}service-navigation")" Match="NavLinkMatch.All">Service name</GdsServiceNavigationServiceName>
+<GdsServiceNavigation Description="Service information" ServiceName="Service name" ServiceNameLink="@($"{NavigationManager.BaseUri}service-navigation")">
     <GdsServiceNavigationItems Id="service-navigation-2" Description="Service navigation">
         <GdsServiceNavigationItem href="@($"{NavigationManager.BaseUri}service-navigation/item1")">Item 1</GdsServiceNavigationItem>
         <GdsServiceNavigationItem href="@($"{NavigationManager.BaseUri}service-navigation/item2")">Item 2</GdsServiceNavigationItem>
@@ -58,8 +57,7 @@
 """;
 
     private string Example2 = """
-<GdsServiceNavigation Description="Service information">
-    <GdsServiceNavigationServiceName href="@($"{NavigationManager.BaseUri}service-navigation")" Match="NavLinkMatch.All">Service name</GdsServiceNavigationServiceName>
+<GdsServiceNavigation Description="Service information" ServiceName="Service name" ServiceNameLink="@($"{NavigationManager.BaseUri}service-navigation")">
     <GdsServiceNavigationItems Id="service-navigation-2" Description="Service navigation">
         <GdsServiceNavigationItem href="@($"{NavigationManager.BaseUri}service-navigation/item1")">Item 1</GdsServiceNavigationItem>
         <GdsServiceNavigationItem href="@($"{NavigationManager.BaseUri}service-navigation/item2")">Item 2</GdsServiceNavigationItem>
