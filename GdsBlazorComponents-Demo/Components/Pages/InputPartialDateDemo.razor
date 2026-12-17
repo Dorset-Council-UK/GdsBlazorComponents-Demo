@@ -22,13 +22,6 @@
     <li>The exact day is not required</li>
 </ul>
 
-<GdsDetails SummaryText="View code example">
-    <pre class="govuk-!-margin-0"><code>@InputPartialDateCodeExample</code></pre>
-</GdsDetails>
-<GdsDetails SummaryText="View complete code example, with validation">
-    <pre class="govuk-!-margin-0"><code>@InputPartialDateCompleteCodeExample</code></pre>
-</GdsDetails>
-
 <EditForm EditContext="editContext" OnSubmit="@OnSubmit" FormName="InputPartialDateDemo">
     <DataAnnotationsValidator />
     <GdsErrorSummary />
@@ -55,6 +48,13 @@
 
     <GdsButton IsSubmit PreventDoubleClick Text="Validate" />
 </EditForm>
+
+<GdsDetails SummaryText="View code example">
+    <pre class="govuk-!-margin-0"><code>@InputPartialDateCodeExample</code></pre>
+</GdsDetails>
+<GdsDetails SummaryText="View complete code example, with validation">
+    <pre class="govuk-!-margin-0"><code>@InputPartialDateCompleteCodeExample</code></pre>
+</GdsDetails>
 
 @code {
     private string InputPartialDateCodeExample = """

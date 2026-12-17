@@ -13,10 +13,6 @@
 
 <GdsHeading Level="2">Example</GdsHeading>
 
-<GdsDetails SummaryText="View code example">
-    <pre class="govuk-!-margin-0"><code>@InputTextCodeExample</code></pre>
-</GdsDetails>
-
 <EditForm EditContext="editContext" OnSubmit="@OnSubmit" FormName="InputTextDemo">
     <DataAnnotationsValidator />
     <GdsErrorSummary />
@@ -50,6 +46,9 @@
     <GdsButton IsSubmit PreventDoubleClick Text="Validate" />
 </EditForm>
 
+<GdsDetails SummaryText="View code example">
+    <pre class="govuk-!-margin-0"><code>@InputTextCodeExample</code></pre>
+</GdsDetails>
 
 @code {
 
