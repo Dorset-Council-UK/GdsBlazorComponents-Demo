@@ -13,6 +13,10 @@
 
 <GdsHeading Level="2">Examples</GdsHeading>
 
+<GdsDetails SummaryText="View code example">
+    <pre class="govuk-!-margin-0"><code>@ButtonCodeExample</code></pre>
+</GdsDetails>
+
 <p class="govuk-body">
     <GdsButton />
     <br />
@@ -36,6 +40,36 @@
 
 
 @code{
+    private string ButtonCodeExample = """
+
+    <GdsButton />
+    <br />
+    <GdsButton Text="Save and continue" />
+    <br />
+    <GdsButton AdditionalCssClasses="govuk-button--secondary" Text="Find address" />
+    <br />
+    <GdsButton AdditionalCssClasses="govuk-button--warning" Text="Delete account" />
+    <br />
+    <GdsButton disabled aria-disabled="true" Text="Disabled button" />
+    <br />
+    <div style="background-color:rgb(29, 112, 184); padding:10px;">
+        <GdsButton AdditionalCssClasses="govuk-button--inverse" Text="Create an account" />
+    </div>
+    <br />
+    <GdsButton IsSubmit="false" OnClick="@OnSearch" Text="Search" /> <span id="result-body">@Result</span>
+
+    @code{
+    private string Result = string.Empty;
+        private void OnSearch()
+        {
+            // Do something when the button is clicked
+            Result = "Search button clicked!";
+            StateHasChanged();
+        }
+    }
+
+""";
+    
     private string Result = string.Empty;
     private void OnSearch()
     {
