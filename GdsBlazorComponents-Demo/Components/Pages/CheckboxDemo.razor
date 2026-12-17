@@ -22,6 +22,10 @@
 
 <GdsHeading Level="2">Example</GdsHeading>
 
+<GdsDetails SummaryText="View code example">
+    <pre class="govuk-!-margin-0"><code>@CheckboxCodeExample</code></pre>
+</GdsDetails>
+
 <EditForm Model="@model">
     <GdsFormGroup>
         <GdsFieldsetGroup>
@@ -49,6 +53,39 @@
 </div>
 
 @code {
+
+    private string CheckboxCodeExample = """
+
+    <GdsFormGroup>
+        <GdsFieldsetGroup>
+            <GdsCheckboxes>
+                <GdsCheckboxItem>
+                    <GdsInputCheckbox @bind-Value="model.AcceptTerms" />
+                    <GdsCheckboxLabel Text="I accept the terms and conditions" />
+                    <GdsCheckboxHint>Read the terms before accepting</GdsCheckboxHint>
+                </GdsCheckboxItem>
+            </GdsCheckboxes>
+        </GdsFieldsetGroup>
+    </GdsFormGroup>
+
+    <GdsFormGroup>
+        <GdsCheckboxItem>
+            <GdsInputCheckbox @bind-Value="model.ReceiveEmails" />
+            <GdsCheckboxLabel Text="Receive emails" />
+        </GdsCheckboxItem>
+    </GdsFormGroup>
+
+    @code{
+        private CheckboxModel model = new();
+        public class CheckboxModel
+        {
+            public bool AcceptTerms { get; set; }
+            public bool ReceiveEmails { get; set; }
+        }
+    }
+
+""";
+
     private CheckboxModel model = new();
 
     public class CheckboxModel
