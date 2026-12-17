@@ -18,9 +18,6 @@
     <GdsErrorSummary />
 
     <GdsHeading Level="3">Checkboxes from list</GdsHeading>
-    <GdsDetails SummaryText="View code example">
-        <pre class="govuk-!-margin-0"><code>@CheckboxesFromListExample</code></pre>
-    </GdsDetails>
     <GdsFormGroup>
         <GdsFieldsetGroup>
             <GdsFieldsetLegend Size="GdsSize.Medium">
@@ -65,11 +62,11 @@
         Selected radio buttons (dictionary&lt;string, bool&gt;):
         @string.Join(", ", SelectedWasteTypes.Select(kvp => $"[{kvp.Key[..8]}..., {kvp.Value}]"))
     </p>
+    <GdsDetails SummaryText="View code example">
+        <pre class="govuk-!-margin-0"><code>@CheckboxesFromListExample</code></pre>
+    </GdsDetails>
 
     <GdsHeading Level="3">Checkboxes from Enum, and conditional email</GdsHeading>
-    <GdsDetails SummaryText="View code example">
-        <pre class="govuk-!-margin-0"><code>@CheckboxesFromEnumExample</code></pre>
-    </GdsDetails>
     <GdsFormGroup>
         <GdsFieldsetGroup>
             <GdsFieldsetLegend Size="GdsSize.Medium">
@@ -117,11 +114,11 @@
         Selected radio buttons (dictionary&lt;int, bool&gt;):
         @string.Join(", ", SelectedContactPreferences)
     </p>
+    <GdsDetails SummaryText="View code example">
+        <pre class="govuk-!-margin-0"><code>@CheckboxesFromEnumExample</code></pre>
+    </GdsDetails>
 
     <GdsHeading Level="3">Manual Checkboxes</GdsHeading>
-    <GdsDetails SummaryText="View code example">
-        <pre class="govuk-!-margin-0"><code>@CheckboxesManualExample</code></pre>
-    </GdsDetails>
     <GdsFormGroup>
         <GdsFieldsetGroup>
             <GdsFieldsetLegend Size="GdsSize.Medium">
@@ -152,6 +149,9 @@
         Selected nationality (model):
         @nameof(model.IsBritish) = @model.IsBritish, @nameof(model.IsIrish) = @model.IsIrish, @nameof(model.IsOther) = @model.IsOther
     </p>
+    <GdsDetails SummaryText="View code example">
+        <pre class="govuk-!-margin-0"><code>@CheckboxesManualExample</code></pre>
+    </GdsDetails>
 
     <GdsButton IsSubmit PreventDoubleClick Text="Validate" />
 </EditForm>
@@ -219,11 +219,6 @@
 
             // set up the selected waste types (string, bool dictionary)
             SelectedWasteTypes = wasteTypesFromDatabase.ToDictionary(o => o.Id.ToString("N"), _ => false);
-        }
-
-        private void OnSubmit()
-        {
-            editContext?.Validate();
         }
 
         private void OnWasteTypeChanged(bool isChecked, Guid wasteId)
@@ -317,11 +312,6 @@
             SelectedContactPreferences = Enum.GetValues<ContactPreferencesEnum>().ToDictionary(o => (int)o, _ => false);
         }
 
-        private void OnSubmit()
-        {
-            editContext?.Validate();
-        }
-
         private void OnContactPreferencesChanged(bool isChecked, ContactPreferencesEnum contactPreference)
         {
             // update the model using the selected contact preference
@@ -382,21 +372,6 @@
 
     @code{
         private CheckboxesModel model = new();
-        private EditContext? editContext;
-        
-        protected override void OnInitialized()
-        {
-            if (editContext is null)
-            {
-                editContext = new(model);
-                editContext.SetFieldCssClassProvider(new GdsFieldCssClassProvider());
-            }
-        }
-
-        private void OnSubmit()
-        {
-            editContext?.Validate();
-        }
 
         public class CheckboxesModel
         {
