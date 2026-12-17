@@ -53,52 +53,33 @@
 @code {
 
     private string InputTextCodeExample = """
-    <EditForm EditContext="editContext" OnSubmit="@OnSubmit" FormName="InputTextDemo">
-        <DataAnnotationsValidator />
-        <GdsErrorSummary />
         <GdsFormGroup>
             <GdsLabel Text="Your name" />
             <GdsErrorMessage />
             <GdsInputText @bind-Value="model.FullName" class="govuk-input govuk-input--width-50" />
         </GdsFormGroup>
+
         <GdsFormGroup>
             <GdsLabel Text="Email address" />
             <GdsHint>We'll only use this to send you updates</GdsHint>
             <GdsErrorMessage />
             <GdsInputText @bind-Value="model.Email" class="govuk-input govuk-input--width-50" />
         </GdsFormGroup>
+
         <GdsFormGroup>
             <GdsLabel Text="Phone number (optional)" />
             <GdsHint>For international numbers include the country code</GdsHint>
             <GdsErrorMessage />
             <GdsInputText Id="phone-number" @bind-Value="model.PhoneNumber" class="govuk-input govuk-input--width-10" />
         </GdsFormGroup>
+
         <GdsFormGroup>
             <GdsLabel Text="Postcode" />
             <GdsErrorMessage />
             <GdsInputText @bind-Value="model.Postcode" class="govuk-input govuk-input--width-10" />
         </GdsFormGroup>
-        <GdsButton IsSubmit PreventDoubleClick Text="Validate" />
-    </EditForm>
 
     @code{
-        private InputTextModel model = new();
-        private EditContext? editContext;
-
-        protected override void OnInitialized()
-        {
-            if (editContext is null)
-            {
-                editContext = new(model);
-                editContext.SetFieldCssClassProvider(new GdsFieldCssClassProvider());
-            }
-        }
-
-        private void OnSubmit()
-        {
-            editContext?.Validate();
-        }
-
         public class InputTextModel
         {
             [Required(ErrorMessage = "Enter your full name")]
