@@ -18,8 +18,18 @@
     <GdsButton IsSubmit="@false" PreventDoubleClick Text="Test boundary" OnClick="TestBoundary" />
 </GdsErrorBoundary>
 
+<GdsDetails SummaryText="View code example">
+    <pre class="govuk-!-margin-0"><code>@ErrorBoundaryCodeExample</code></pre>
+</GdsDetails>
+
 
 @code {
+    private string ErrorBoundaryCodeExample = """
+    <GdsErrorBoundary ShowErrorMessage="@showErrorMessage" ShowHelpLink="@showHelpLink" ShowRetryButton="@showRetryButton">
+        <GdsButton IsSubmit="@false" PreventDoubleClick Text="Test boundary" OnClick="TestBoundary" />
+    </GdsErrorBoundary>
+    """;
+    
     [Inject]
     private IWebHostEnvironment? Env { get; set; }
     private bool showErrorMessage;
