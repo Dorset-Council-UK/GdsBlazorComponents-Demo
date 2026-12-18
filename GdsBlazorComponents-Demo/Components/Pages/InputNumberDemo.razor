@@ -66,18 +66,6 @@
         <GdsErrorMessage />
         <GdsInputNumber @bind-Value=model.AccountNumberText @bind-NumberValue=model.AccountNumber class="govuk-input govuk-input--width-10" />
     </GdsFormGroup>
-
-    @code{
-        private InputNumberModel model = new();
-
-        public class InputNumberModel
-        {
-            public string? AccountNumberText { get; set; }
-
-            [Range(100000, 99999999, ErrorMessage = "Account number must be between 6 and 8 digits")]
-            public int? AccountNumber { get; set; }
-        }
-    }
     """;
 
     private string InputDecimalNumberWithSuffixCodeExample = """
@@ -90,16 +78,6 @@
             <div class="govuk-input__suffix" aria-hidden="true">kg</div>
         </div>
     </GdsFormGroup>
-
-    @code{
-        private InputNumberModel model = new();
-
-        public class InputNumberModel
-        {
-            public string? WeightText { get; set; }
-            public float? Weight { get; set; }
-        }
-    }
     """;
 
     private string InputDecimalNumberWithPrefixCodeExample = """
@@ -112,17 +90,6 @@
             <GdsInputNumber @bind-Value=model.AmountText @bind-NumberValue=model.Amount class="govuk-input govuk-input--width-5" />
         </div>
     </GdsFormGroup>
-
-    @code{
-        private InputNumberModel model = new();
-        public class InputNumberModel
-        {
-            public string? AmountText { get; set; }
-
-            [Range(0.01, double.MaxValue, ErrorMessage = "Amount must be greater than zero")]
-            public float? Amount { get; set; }
-        }
-    }
     """;
 
     private InputNumberModel model = new();

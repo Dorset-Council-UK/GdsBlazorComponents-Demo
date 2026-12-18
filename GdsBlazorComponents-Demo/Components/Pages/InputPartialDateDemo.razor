@@ -72,18 +72,6 @@
             <Hint>For example 2024</Hint>
         </GdsInputPartialDate>
     </GdsFormGroup>
-
-    @code{
-        public class PartialDateModel
-        {
-            [GdsFieldErrorClass(GdsFieldTypes.Date)]
-            public GdsDate AppointmentDate { get; set; } = new();
-
-            [GdsFieldErrorClass(GdsFieldTypes.Date)]
-            public GdsDate YearOfThing { get; set; } = new();
-        }
-    }
-
     """;
     
     private string InputPartialDateCompleteCodeExample = """
@@ -283,7 +271,6 @@
             public GdsDate YearOfThing { get; set; } = new();
         }
     }
-
     """;
     
     private PartialDateModel model = new();

@@ -65,18 +65,6 @@
             <Hint>For example, 27 3 2007</Hint>
         </GdsInputDate>
     </GdsFormGroup>
-
-    @code{
-        public class InputDateModel
-        {
-            [GdsFieldErrorClass(GdsFieldTypes.Date)]
-            public GdsDate DateOfBirth { get; set; } = new();
-
-            [GdsFieldErrorClass(GdsFieldTypes.Date)]
-            public GdsDate AppointmentDate { get; set; } = new();
-        }
-    }
-    
     """;
 
     private string InputDateCompleteCodeExample = """
