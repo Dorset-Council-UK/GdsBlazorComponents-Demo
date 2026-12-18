@@ -14,7 +14,20 @@
 
 <div><GdsStartButton /></div>
 <div><GdsStartButton Text="Go to buttons page" Href="button" /></div>
+
+<GdsDetails SummaryText="View code example">
+    <pre class="govuk-!-margin-0"><code>@StartButtonCodeExample</code></pre>
+</GdsDetails>
+
 <div>
-    The start button style is actually a styled link element so we have put regular button elements in the button component.
-    Please head to the <GdsLink Href="button">button demo</GdsLink> for information on this component.
+    The start button style is a styled link element.
+    Head to the <GdsLink Href="button">button demo</GdsLink> for information on regular buttons.
 </div>
+
+@code {
+    private string StartButtonCodeExample = """
+        <GdsStartButton />
+
+        <GdsStartButton Text="Go to buttons page" Href="button" />
+    """;
+}
