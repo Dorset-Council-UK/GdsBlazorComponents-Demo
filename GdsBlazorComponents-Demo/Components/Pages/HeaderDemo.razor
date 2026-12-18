@@ -25,3 +25,17 @@
     <strong>Note:</strong> The header in this demo page is shown within bordered containers for demonstration purposes. 
     The actual header used in this application layout is at the top of every page.
 </p>
+
+<GdsDetails SummaryText="View code example">
+    <pre class="govuk-!-margin-0"><code>@HeaderCodeExample</code></pre>
+</GdsDetails>
+
+@code {
+    private string HeaderCodeExample = """
+    <GdsHeader ServiceName="Service" ServiceUrl="/" LogoUrl="LinkToYourLogo">
+        <NavLinks>
+            <GdsHeaderNavLink Href="" Match="NavLinkMatch.All">Home</GdsHeaderNavLink>
+        </NavLinks>
+    </GdsHeader>
+    """;
+}
