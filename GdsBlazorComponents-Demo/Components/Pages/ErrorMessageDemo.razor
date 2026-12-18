@@ -40,7 +40,48 @@
     <GdsButton IsSubmit PreventDoubleClick Text="Validate" />
 </EditForm>
 
+<GdsDetails SummaryText="View code example">
+    <pre class="govuk-!-margin-0"><code>@ErrorMessageCodeExample</code></pre>
+</GdsDetails>
+
 @code {
+    private string ErrorMessageCodeExample = """
+    <GdsFormGroup>
+        <GdsLabel Text="What is your full name?" />
+        <GdsErrorMessage />
+        <GdsInputText @bind-Value="model.FullName" class="govuk-input govuk-input--width-20" />
+    </GdsFormGroup>
+
+    <GdsFormGroup>
+        <GdsLabel Text="What is your email address?" />
+        <GdsErrorMessage />
+        <GdsInputText @bind-Value="model.Email" class="govuk-input govuk-input--width-20" />
+    </GdsFormGroup>
+
+    <GdsFormGroup>
+        <GdsLabel Text="What is your age? (optional)" />
+        <GdsErrorMessage />
+        <GdsInputNumber @bind-Value="model.AgeText" NumberValue="model.Age" class="govuk-input govuk-input--width-3" />
+    </GdsFormGroup>
+
+    @code{
+    public class ErrorSummaryModel
+    {
+        [Required(ErrorMessage = "Enter your full name")]
+        [GdsFieldErrorClass(GdsFieldTypes.Input)]
+        public string? FullName { get; set; }
+
+        [Required(ErrorMessage = "Enter your email address")]
+        [EmailAddress(ErrorMessage = "Enter a valid email address")]
+        [GdsFieldErrorClass(GdsFieldTypes.Input)]
+        public string? Email { get; set; }
+
+        public string? AgeText { get; set; }
+        public int? Age { get; set; }
+    }
+    }
+    """;
+    
     private ErrorSummaryModel model = new();
     private EditContext? editContext;
 
