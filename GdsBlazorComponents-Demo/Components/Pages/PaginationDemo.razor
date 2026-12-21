@@ -71,9 +71,23 @@
             </EditForm>
         </GdsGridColumn>
     </GdsGridRow>
+
+    <GdsDetails SummaryText="View code example">
+        <pre class="govuk-!-margin-0"><code>@PaginationCodeExample</code></pre>
+    </GdsDetails>
 }
 
 @code {
+    private string PaginationCodeExample = """
+    <GdsPagination CurrentPage="@_model.CurrentPage"
+                           TotalPages="@_model.TotalPages"
+                           HrefGenerator="@(pageNumber => NavigationManager.Uri)"
+                           OnPageChanged="@OnPageChanged"
+                           PreviousLabel="@_previousLabel"
+                           NextLabel="@_nextLabel"
+                           BlockStyle="@_model.UseBlockStyle" />
+    """;
+
     [Inject]
     private NavigationManager NavigationManager { get; set; } = default!;
 
