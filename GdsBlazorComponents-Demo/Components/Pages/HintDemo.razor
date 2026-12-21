@@ -21,13 +21,36 @@
     </GdsHint>
     <GdsInputText @bind-Value="model.NiNumber" class="govuk-input govuk-input--width-10" />
 </GdsFormGroup>
+<GdsDetails SummaryText="View code example">
+    <pre class="govuk-!-margin-0"><code>@HintCodeExample</code></pre>
+</GdsDetails>
 
 <GdsHeading Level="3">Standalone hint</GdsHeading>
 <GdsHint>
     This is a standalone hint that can be used independently.
 </GdsHint>
+<GdsDetails SummaryText="View code example">
+    <pre class="govuk-!-margin-0"><code>@StandaloneHintCodeExample</code></pre>
+</GdsDetails>
 
 @code {
+    private string HintCodeExample = """
+    <GdsFormGroup>
+        <GdsLabel Text="National Insurance number" />
+        <GdsHint>
+            It's on your National Insurance card, benefit letter, payslip or P60.
+            For example, 'QQ 12 34 56 C'.
+        </GdsHint>
+        <GdsInputText @bind-Value="model.NiNumber" class="govuk-input govuk-input--width-10" />
+    </GdsFormGroup>
+    """;
+
+    private string StandaloneHintCodeExample = """
+    <GdsHint>
+        This is a standalone hint that can be used independently.
+    </GdsHint>
+    """;
+    
     private HintModel model = new();
     private EditContext? editContext;
 
