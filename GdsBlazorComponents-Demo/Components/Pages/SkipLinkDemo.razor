@@ -23,6 +23,10 @@
     who navigate using a keyboard or screen reader.
 </p>
 
+<GdsDetails SummaryText="View code example">
+    <pre class="govuk-!-margin-0"><code>@SkipLinkCodeExample</code></pre>
+</GdsDetails>
+
 <GdsHeading Level="3">How it works</GdsHeading>
 
 <ol class="govuk-list govuk-list--number">
@@ -36,3 +40,9 @@
 <p class="govuk-body">
     <GdsLink Href="/">Go to the home page</GdsLink> and press Tab when it loads to see the skip link in action.
 </p>
+
+@code{
+    private string SkipLinkCodeExample = """
+    <GdsSkipLink Href="#main-content">Skip to main content</GdsSkipLink>
+    """;
+}
