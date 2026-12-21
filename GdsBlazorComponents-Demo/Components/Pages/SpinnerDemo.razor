@@ -22,7 +22,9 @@
             @(showSpinner1 ? "Hide" : "Show") Spinner
         </button>
     </div>
-
+    <GdsDetails SummaryText="View code example">
+        <pre class="govuk-!-margin-0"><code>@SpinnerCodeExample</code></pre>
+    </GdsDetails>
 </div>
 
 <GdsHeading Level="3">Spinner with text</GdsHeading>
@@ -35,7 +37,9 @@
             @(showSpinner2 ? "Hide" : "Show") Spinner
         </button>
     </div>
-
+    <GdsDetails SummaryText="View code example">
+        <pre class="govuk-!-margin-0"><code>@SpinnerWithTextCodeExample</code></pre>
+    </GdsDetails>
 </div>
 
 <GdsHeading Level="3">Simulated loading</GdsHeading>
@@ -56,6 +60,14 @@
 </div>
 
 @code {
+    private string SpinnerCodeExample = """
+    <GdsSpinner Show="true" />
+    """;
+
+    private string SpinnerWithTextCodeExample = """
+    <GdsSpinner Show="true" ShowMessage="true" />
+    """;
+
     private bool showSpinner1 = true;
     private bool showSpinner2 = true;
     private bool isSimulatedLoading = false;
