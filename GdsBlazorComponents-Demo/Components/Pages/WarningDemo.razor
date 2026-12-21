@@ -14,9 +14,23 @@
 
 <GdsHeading Level="3">Simple example</GdsHeading>
 <GdsWarning Text="You could be fined up to £5,000 if you do not register." />
+<GdsDetails SummaryText="View code example">
+    <pre class="govuk-!-margin-0"><code>@WarningCodeExample</code></pre>
+</GdsDetails>
 
 <div class="govuk-!-margin-top-6">
     <GdsHeading Level="3">Custom icon</GdsHeading>
     <GdsWarning Icon="?" Text="Hey there, I'm a warning with a question mark icon" />
+    <GdsDetails SummaryText="View code example">
+        <pre class="govuk-!-margin-0"><code>@WarningCustomIconCodeExample</code></pre>
+    </GdsDetails>
 </div>
 
+@code{
+    private string WarningCodeExample = """
+    <GdsWarning Text="You could be fined up to £5,000 if you do not register." />
+    """;
+    private string WarningCustomIconCodeExample = """
+    <GdsWarning Icon="?" Text="Hey there, I'm a warning with a question mark icon" />
+    """;
+}
