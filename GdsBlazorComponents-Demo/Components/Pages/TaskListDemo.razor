@@ -33,3 +33,30 @@
         </Status>
     </GdsTaskListItem>
 </GdsTaskList>
+
+<GdsDetails SummaryText="View code example">
+    <pre class="govuk-!-margin-0"><code>@TaskListCodeExample</code></pre>
+</GdsDetails>
+
+@code{
+    private string TaskListCodeExample = """
+    <GdsTaskList>
+        <GdsTaskListItem Text="Company Directors" Href="tasklist">
+            <Status>Completed</Status>
+        </GdsTaskListItem>
+        <GdsTaskListItem Text="Registered company details" Href="tasklist">
+            <Status>
+                <GdsTag Text="Incomplete" Colour="GdsTagColour.Blue" />
+            </Status>
+        </GdsTaskListItem>
+        <GdsTaskListItem Text="Financial history" Href="tasklist">
+            <Hint>
+                Include 5 years of the company’s relevant financial information
+            </Hint>
+            <Status>
+                <GdsTag Text="Incomplete" Colour="GdsTagColour.Blue" />
+            </Status>
+        </GdsTaskListItem>
+    </GdsTaskList>
+""";
+}
