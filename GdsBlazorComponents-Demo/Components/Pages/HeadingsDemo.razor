@@ -53,7 +53,20 @@
     <strong>Note:</strong> The heading component in this demo page is shown within a border for demonstration purposes. 
 </p>
 
+<GdsDetails SummaryText="View code example">
+    <pre class="govuk-!-margin-0"><code>@HeadingsCodeExample</code></pre>
+</GdsDetails>
+
 @code {
+    private string HeadingsCodeExample = """
+    <GdsHeading Level="1">Heading level 1</GdsHeading>
+    <GdsHeading Level="2">Heading level 2</GdsHeading>
+    <GdsHeading Level="3">Heading level 3</GdsHeading>
+    <GdsHeading Level="4">Heading level 4</GdsHeading>
+    <GdsHeading Level="5">Heading level 5</GdsHeading>
+    <GdsHeading Level="6">Heading level 6</GdsHeading>
+    """;
+    
     private HeadingModel _model = new();
 
     private class HeadingModel

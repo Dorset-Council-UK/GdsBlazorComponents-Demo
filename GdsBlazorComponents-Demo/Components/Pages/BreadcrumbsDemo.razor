@@ -23,9 +23,24 @@
     The breadcrumbs you see at the top of this page are defined on the page itself and rendered in the layout using Blazor Sections.
 </p>
 
+<GdsDetails SummaryText="View code example">
+    <pre class="govuk-!-margin-0"><code>@BreadcrumbsCodeExample</code></pre>
+</GdsDetails>
+
 
 
 @code {
+    private string BreadcrumbsCodeExample = """
+    <GdsBreadcrumbs Items="@breadcrumbs" />
+    
+    @code{
+        private IReadOnlyCollection<GdsBreadcrumb> breadcrumbs = [
+            new GdsBreadcrumb("", "Home"),
+            new GdsBreadcrumb("breadcrumbs", "Breadcrumbs"),
+        ];
+    }
+    """;
+    
     private IReadOnlyCollection<GdsBreadcrumb> breadcrumbs = [
         new GdsBreadcrumb("", "Home"),
         new GdsBreadcrumb("breadcrumbs", "Breadcrumbs"),

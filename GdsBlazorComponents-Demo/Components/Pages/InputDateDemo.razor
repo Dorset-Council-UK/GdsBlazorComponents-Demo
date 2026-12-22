@@ -38,7 +38,32 @@
     <GdsButton IsSubmit PreventDoubleClick Text="Validate" />
 </EditForm>
 
+<GdsDetails SummaryText="View code example">
+    <pre class="govuk-!-margin-0"><code>@InputDateCodeExample</code></pre>
+</GdsDetails>
+
 @code {
+
+    private string InputDateCodeExample = """
+    <GdsFormGroup>
+        <GdsInputDate For="() => model.DateOfBirth" IsDateOfBirth>
+            <Heading>
+                <GdsFieldsetHeading Level="3">What is your date of birth</GdsFieldsetHeading>
+            </Heading>
+            <Hint>For example, 27 3 2007</Hint>
+        </GdsInputDate>
+    </GdsFormGroup>
+    
+    <GdsFormGroup>
+        <GdsInputDate For="() => model.AppointmentDate">
+            <Heading>
+                <GdsFieldsetHeading Level="3">When do you want an appointment for?</GdsFieldsetHeading>
+            </Heading>
+            <Hint>For example, 27 3 2007</Hint>
+        </GdsInputDate>
+    </GdsFormGroup>
+    """;
+
     private InputDateModel model = new();
     private EditContext? editContext;
     private ValidationMessageStore messageStore = default!;

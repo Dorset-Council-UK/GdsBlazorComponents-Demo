@@ -47,7 +47,32 @@
     </div>
 }
 
+<GdsDetails SummaryText="View code example">
+    <pre class="govuk-!-margin-0"><code>@RadioCodeExample</code></pre>
+</GdsDetails>
+
 @code {
+    private string RadioCodeExample = """
+    <GdsFormGroup>
+        <GdsFieldsetGroup>
+            <GdsFieldsetLegend>
+                <GdsFieldsetHeading Level="2">Do you agree?</GdsFieldsetHeading>
+            </GdsFieldsetLegend>
+
+            <GdsRadios @bind-Value="model.Agreement">
+                <GdsRadioItem>
+                    <GdsInputRadio Value="@("yes")" />
+                    <GdsRadioLabel Text="Yes, I agree" />
+                </GdsRadioItem>
+                <GdsRadioItem>
+                    <GdsInputRadio Value="@("no")" />
+                    <GdsRadioLabel Text="No, I don't agree" />
+                </GdsRadioItem>
+            </GdsRadios>
+        </GdsFieldsetGroup>
+    </GdsFormGroup>
+    """;
+    
     private RadioModel model = new();
     private EditContext? editContext;
     private bool submitted = false;

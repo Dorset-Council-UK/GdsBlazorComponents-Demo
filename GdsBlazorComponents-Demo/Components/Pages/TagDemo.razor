@@ -16,6 +16,9 @@
 <p class="govuk-body">
     <GdsTag Text="Completed" />
 </p>
+<GdsDetails SummaryText="View code example">
+    <pre class="govuk-!-margin-0"><code>@TagCodeExample</code></pre>
+</GdsDetails>
 
 <GdsHeading Level="3" AdditionalCssClasses="govuk-!-margin-top-6">Coloured tags</GdsHeading>
 <p class="govuk-body">Tags can be given different colours to help distinguish between different categories or states.</p>
@@ -70,6 +73,9 @@
         </tr>
     </tbody>
 </table>
+<GdsDetails SummaryText="View code example">
+    <pre class="govuk-!-margin-0"><code>@TagsWithColoursCodeExample</code></pre>
+</GdsDetails>
 
 <GdsHeading Level="3" AdditionalCssClasses="govuk-!-margin-top-8">Use case example</GdsHeading>
 <p class="govuk-body">Tags are commonly used to show status in tables or lists:</p>
@@ -101,3 +107,22 @@
         </tr>
     </tbody>
 </table>
+
+@code{
+    private string TagCodeExample = """
+    <GdsTag Text="Completed" />
+    """;
+
+    private string TagsWithColoursCodeExample = """
+    <GdsTag Text="Inactive" />
+    <GdsTag Colour="GdsTagColour.Blue" Text="New" />
+    <GdsTag Colour="GdsTagColour.Turquoise" Text="Active" />
+    <GdsTag Colour="GdsTagColour.Green" Text="Approved" />
+    <GdsTag Colour="GdsTagColour.Yellow" Text="Pending" />
+    <GdsTag Colour="GdsTagColour.Orange" Text="Warning" />
+    <GdsTag Colour="GdsTagColour.Red" Text="Rejected" />
+    <GdsTag Colour="GdsTagColour.Pink" Text="Important" />
+    <GdsTag Colour="GdsTagColour.Purple" Text="Priority" />
+    <GdsTag Colour="GdsTagColour.LightBlue" Text="Information" />
+    """;
+}

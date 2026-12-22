@@ -14,18 +14,59 @@
 
 <GdsHeading Level="3">Alpha phase</GdsHeading>
 <GdsPhaseBanner Phase="@GdsPhaseBanner.Phases.Alpha" />
+<br />
+<GdsDetails SummaryText="View code example">
+    <pre class="govuk-!-margin-0"><code>@PhaseBannerAlphaCodeExample</code></pre>
+</GdsDetails>
 
 <GdsHeading Level="3" AdditionalCssClasses="govuk-!-margin-top-6">Beta phase with feedback link</GdsHeading>
 <GdsPhaseBanner Phase="@GdsPhaseBanner.Phases.Beta" FeedbackLink="@feedbackLink" />
+<br />
+<GdsDetails SummaryText="View code example">
+    <pre class="govuk-!-margin-0"><code>@PhaseBannerBetaCodeExample</code></pre>
+</GdsDetails>
 
 <GdsHeading Level="3" AdditionalCssClasses="govuk-!-margin-top-6">New phase with feedback link and custom text</GdsHeading>
 <GdsPhaseBanner Phase="@GdsPhaseBanner.Phases.New" FeedbackLink="@feedbackLink" FeedbackText="super wonderful feedback" />
+<br />
+<GdsDetails SummaryText="View code example">
+    <pre class="govuk-!-margin-0"><code>@PhaseBannerNewCodeExample</code></pre>
+</GdsDetails>
 
 <GdsHeading Level="3" AdditionalCssClasses="govuk-!-margin-top-6">Development phase</GdsHeading>
 <GdsPhaseBanner Phase="@GdsPhaseBanner.Phases.Development" />
+<br />
+<GdsDetails SummaryText="View code example">
+    <pre class="govuk-!-margin-0"><code>@PhaseBannerDevelopmentCodeExample</code></pre>
+</GdsDetails>
 
 <GdsHeading Level="3" AdditionalCssClasses="govuk-!-margin-top-6">No phase</GdsHeading>
 <GdsPhaseBanner Phase="@GdsPhaseBanner.Phases.None" />
+<br />
+<GdsDetails SummaryText="View code example">
+    <pre class="govuk-!-margin-0"><code>@PhaseBannerNoneCodeExample</code></pre>
+</GdsDetails>
+
 @code{
+    private string PhaseBannerAlphaCodeExample = """
+    <GdsPhaseBanner Phase="@GdsPhaseBanner.Phases.Alpha" />
+    """;
+
+    private string PhaseBannerBetaCodeExample = """
+    <GdsPhaseBanner Phase="@GdsPhaseBanner.Phases.Beta" FeedbackLink="@feedbackLink" />
+    """;
+
+    private string PhaseBannerNewCodeExample = """
+    <GdsPhaseBanner Phase="@GdsPhaseBanner.Phases.New" FeedbackLink="@feedbackLink" FeedbackText="super wonderful feedback" />
+    """;
+
+    private string PhaseBannerDevelopmentCodeExample = """
+    <GdsPhaseBanner Phase="@GdsPhaseBanner.Phases.Development" />
+    """;
+
+    private string PhaseBannerNoneCodeExample = """
+    <GdsPhaseBanner Phase="@GdsPhaseBanner.Phases.None" />
+    """;
+    
     Uri feedbackLink = new Uri("https://github.com/Dorset-Council-UK/GdsBlazorComponents");
 }

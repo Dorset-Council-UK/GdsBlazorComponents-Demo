@@ -39,7 +39,32 @@
     <GdsButton IsSubmit PreventDoubleClick Text="Validate" />
 </EditForm>
 
+<GdsDetails SummaryText="View code example">
+    <pre class="govuk-!-margin-0"><code>@FormGroupCodeExample</code></pre>
+</GdsDetails>
+
 @code {
+    private string FormGroupCodeExample = """
+    <GdsFormGroup>
+        <GdsLabel Text="What is your full name?" />
+        <GdsHint>This is a hint. All parts of this input are grouped into a single form group</GdsHint>
+        <GdsErrorMessage />
+        <GdsInputText @bind-Value="model.FullName" class="govuk-input govuk-input--width-20" />
+    </GdsFormGroup>
+
+    <GdsFormGroup>
+        <GdsLabel Text="What is your email address?" />
+        <GdsErrorMessage />
+        <GdsInputText @bind-Value="model.Email" class="govuk-input govuk-input--width-20" />
+    </GdsFormGroup>
+
+    <GdsFormGroup>
+        <GdsLabel Text="What is your age? (optional)" />
+        <GdsErrorMessage />
+        <GdsInputNumber @bind-Value="model.AgeText" NumberValue="model.Age" class="govuk-input govuk-input--width-3" />
+    </GdsFormGroup>
+    """;
+
     private FormGroupModel model = new();
     private EditContext? editContext;
 

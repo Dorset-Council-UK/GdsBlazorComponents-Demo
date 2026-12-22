@@ -49,7 +49,28 @@
     <GdsButton IsSubmit PreventDoubleClick Text="Validate" />
 </EditForm>
 
+<GdsDetails SummaryText="View code example">
+    <pre class="govuk-!-margin-0"><code>@InputPartialDateCodeExample</code></pre>
+</GdsDetails>
+
 @code {
+    private string InputPartialDateCodeExample = """
+    // Month and year
+    <GdsFormGroup>
+        <GdsInputPartialDate For="() => model.AppointmentDate" ShowMonth ShowYear></GdsInputPartialDate>
+    </GdsFormGroup>
+
+    // Year only with heading and hint
+    <GdsFormGroup>
+        <GdsInputPartialDate For="() => model.YearOfThing" ShowYear>
+            <Heading>
+                <GdsFieldsetHeading Level="4">What year did the thing happen?</GdsFieldsetHeading>
+            </Heading>
+            <Hint>For example 2024</Hint>
+        </GdsInputPartialDate>
+    </GdsFormGroup>
+    """;
+    
     private PartialDateModel model = new();
     private EditContext? editContext;
     private ValidationMessageStore messageStore = default!;

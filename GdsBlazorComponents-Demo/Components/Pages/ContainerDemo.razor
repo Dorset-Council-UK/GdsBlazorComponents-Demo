@@ -20,3 +20,15 @@
 <p class="govuk-body govuk-!-margin-top-6">
     <strong>Note:</strong> The container in this demo page is shown within a border for demonstration purposes. 
 </p>
+
+<GdsDetails SummaryText="View code example">
+    <pre class="govuk-!-margin-0"><code>@ContainerCodeExample</code></pre>
+</GdsDetails>
+
+@code{
+    private string ContainerCodeExample = """
+        <GdsContainer>
+            <div>Container example</div>
+        </GdsContainer>
+    """;
+}

@@ -62,6 +62,9 @@
         Selected radio buttons (dictionary&lt;string, bool&gt;):
         @string.Join(", ", SelectedWasteTypes.Select(kvp => $"[{kvp.Key[..8]}..., {kvp.Value}]"))
     </p>
+    <GdsDetails SummaryText="View code example">
+        <pre class="govuk-!-margin-0"><code>@CheckboxesFromListExample</code></pre>
+    </GdsDetails>
 
     <GdsHeading Level="3">Checkboxes from Enum, and conditional email</GdsHeading>
     <GdsFormGroup>
@@ -111,6 +114,9 @@
         Selected radio buttons (dictionary&lt;int, bool&gt;):
         @string.Join(", ", SelectedContactPreferences)
     </p>
+    <GdsDetails SummaryText="View code example">
+        <pre class="govuk-!-margin-0"><code>@CheckboxesFromEnumExample</code></pre>
+    </GdsDetails>
 
     <GdsHeading Level="3">Manual Checkboxes</GdsHeading>
     <GdsFormGroup>
@@ -143,11 +149,244 @@
         Selected nationality (model):
         @nameof(model.IsBritish) = @model.IsBritish, @nameof(model.IsIrish) = @model.IsIrish, @nameof(model.IsOther) = @model.IsOther
     </p>
+    <GdsDetails SummaryText="View code example">
+        <pre class="govuk-!-margin-0"><code>@CheckboxesManualExample</code></pre>
+    </GdsDetails>
 
     <GdsButton IsSubmit PreventDoubleClick Text="Validate" />
 </EditForm>
 
 @code {
+
+    private string CheckboxesFromListExample = """
+    <GdsFormGroup>
+        <GdsFieldsetGroup>
+            <GdsFieldsetLegend Size="GdsSize.Medium">
+                <GdsFieldsetHeading Level="4">Which types of waste do you transport?</GdsFieldsetHeading>
+            </GdsFieldsetLegend>
+            <GdsHint>Select all that apply</GdsHint>
+            <GdsErrorMessage />
+            <GdsCheckboxes For="() => model.Waste">
+                @foreach ((Guid wasteId, string wasteLabel) in wasteTypesFromDatabase)
+                {
+                    bool isOther = wasteId == OtherWasteTypeId;
+                    string key = wasteId.ToString("N");
+                    if (isOther)
+                    {
+                        <GdsCheckboxDivider />
+                        <GdsCheckboxItem>
+                            <GdsInputCheckbox @bind-Value="@SelectedWasteTypes[key]" OnChanged="isChecked => OnWasteTypeChanged(isChecked, wasteId)" Exclusive />
+                            <GdsCheckboxLabel Text="@wasteLabel" />
+                            <GdsCheckboxHint>other type of waste which is not listed</GdsCheckboxHint>
+                        </GdsCheckboxItem>
+                    }
+                    else
+                    {
+                        <GdsCheckboxItem>
+                            <GdsInputCheckbox @bind-Value="@SelectedWasteTypes[key]" OnChanged="isChecked => OnWasteTypeChanged(isChecked, wasteId)" />
+                            <GdsCheckboxLabel Text="@wasteLabel" />
+                        </GdsCheckboxItem>
+                    }
+                }
+            </GdsCheckboxes>
+        </GdsFieldsetGroup>
+    </GdsFormGroup>
+
+    @code{
+
+        private CheckboxesModel model = new();
+        private EditContext? editContext;
+
+        // pretend database table of waste types, with Id and Label
+        private readonly static Guid OtherWasteTypeId = Guid.NewGuid();
+        private record WasteType(Guid Id, string Label);
+        private List<WasteType> wasteTypesFromDatabase = [
+            new(Guid.NewGuid(), "Waste from animal carcasses"),
+            new(Guid.NewGuid(), "Waste from mines or quarries"),
+            new(Guid.NewGuid(), "Farm or agricultural waste"),
+            new(OtherWasteTypeId, "Other"),
+        ];
+
+        private Dictionary<string, bool> SelectedWasteTypes = [];
+
+        protected override void OnInitialized()
+        {
+            if (editContext is null)
+            {
+                editContext = new(model);
+                editContext.SetFieldCssClassProvider(new GdsFieldCssClassProvider());
+            }
+
+            // set up the selected waste types (string, bool dictionary)
+            SelectedWasteTypes = wasteTypesFromDatabase.ToDictionary(o => o.Id.ToString("N"), _ => false);
+        }
+
+        private void OnWasteTypeChanged(bool isChecked, Guid wasteId)
+        {
+            // update the model using the selected waste
+            if (isChecked)
+            {
+                if (!model.Waste.Contains(wasteId))
+                {
+                    model.Waste.Add(wasteId);
+                }
+            }
+            else
+            {
+                model.Waste.Remove(wasteId);
+            }
+        }   
+
+        public class CheckboxesModel
+        {
+            [Required]
+            [MinLength(1, ErrorMessage = "Select types of waste transported, or select 'Other'")]
+            [GdsFieldErrorClass(GdsFieldTypes.Checkbox)]
+            public List<Guid> Waste { get; set; } = [];
+        }
+    }
+    """;
+
+    private string CheckboxesFromEnumExample = """
+    <GdsFormGroup>
+        <GdsFieldsetGroup>
+            <GdsFieldsetLegend Size="GdsSize.Medium">
+                <GdsFieldsetHeading Level="4">How would you like to be contacted?</GdsFieldsetHeading>
+            </GdsFieldsetLegend>
+
+            <GdsHint>Select all options that are relevant to you</GdsHint>
+            <GdsErrorMessage />
+
+            <GdsCheckboxes For="() => model.ContactPreferences">
+                @foreach (ContactPreferencesEnum contactPreference in Enum.GetValues<ContactPreferencesEnum>())
+                {
+                    int key = (int)contactPreference;
+
+                    if (contactPreference == ContactPreferencesEnum.Email)
+                    {
+                        <GdsCheckboxItem>
+                            <GdsInputCheckbox @bind-Value="@SelectedContactPreferences[key]" OnChanged="isChecked => OnContactPreferencesChanged(isChecked, contactPreference)" ConditionalId="conditional-email" />
+                            <GdsCheckboxLabel Text="@contactPreference.ToString()" />
+                        </GdsCheckboxItem>
+                        <GdsCheckboxConditional Id="conditional-email">
+                            <GdsFormGroup>
+                                <GdsLabel Text="Email address" />
+                                <GdsErrorMessage />
+                                <GdsInputText @bind-Value="@model.EmailAddress" type="email" spellcheck="false" autocomplete="email" class="govuk-input govuk-!-width-one-third" />
+                            </GdsFormGroup>
+                        </GdsCheckboxConditional>
+                    }
+                    else
+                    {
+                        <GdsCheckboxItem>
+                            <GdsInputCheckbox @bind-Value="@SelectedContactPreferences[key]" OnChanged="isChecked => OnContactPreferencesChanged(isChecked, contactPreference)" />
+                            <GdsCheckboxLabel Text="@contactPreference.ToString()" />
+                        </GdsCheckboxItem>
+                    }
+                }
+            </GdsCheckboxes>
+        </GdsFieldsetGroup>
+    </GdsFormGroup>
+
+    @code{
+        private CheckboxesModel model = new();
+        private EditContext? editContext;
+        private Dictionary<int, bool> SelectedContactPreferences { get; set; } = [];
+
+        public enum ContactPreferencesEnum
+        {
+            Email,
+            Phone,
+            Text,
+        }
+
+        protected override void OnInitialized()
+        {
+            if (editContext is null)
+            {
+                editContext = new(model);
+                editContext.SetFieldCssClassProvider(new GdsFieldCssClassProvider());
+            }
+
+            // set up the selected contact preferences (int, bool dictionary)
+            SelectedContactPreferences = Enum.GetValues<ContactPreferencesEnum>().ToDictionary(o => (int)o, _ => false);
+        }
+
+        private void OnContactPreferencesChanged(bool isChecked, ContactPreferencesEnum contactPreference)
+        {
+            // update the model using the selected contact preference
+            if (isChecked)
+            {
+                if (!model.ContactPreferences.Contains(contactPreference))
+                {
+                    model.ContactPreferences.Add(contactPreference);
+                }
+            }
+            else
+            {
+                model.ContactPreferences.Remove(contactPreference);
+            }
+        }
+
+        public class CheckboxesModel
+        {
+            [Required]
+            [MinLength(1, ErrorMessage = "Select how you would like to be contacted")]
+            [GdsFieldErrorClass(GdsFieldTypes.Checkbox)]
+            public List<ContactPreferencesEnum> ContactPreferences { get; set; } = [];
+
+            [Required(ErrorMessage = "Enter your email address")]
+            [EmailAddress(ErrorMessage = "Enter a valid email address")]
+            [GdsFieldErrorClass(GdsFieldTypes.Input)]
+            public string? EmailAddress { get; set; }
+        }
+
+    }
+    """;
+
+    private string CheckboxesManualExample = """
+        <GdsFormGroup>
+            <GdsFieldsetGroup>
+                <GdsFieldsetLegend Size="GdsSize.Medium">
+                    <GdsFieldsetHeading Level="4">What is your nationality?</GdsFieldsetHeading>
+                </GdsFieldsetLegend>
+                <GdsHint>If you have dual nationality, select all options that are relevant to you</GdsHint>
+                <GdsErrorMessage />
+                <GdsCheckboxes>
+                    <GdsCheckboxItem>
+                        <GdsInputCheckbox @bind-Value="model.IsBritish" />
+                        <GdsCheckboxLabel Text="British" />
+                        <GdsCheckboxHint>including English, Scottish, Welsh and Northern Irish</GdsCheckboxHint>
+                    </GdsCheckboxItem>
+                    <GdsCheckboxItem>
+                        <GdsInputCheckbox @bind-Value="model.IsIrish" />
+                        <GdsCheckboxLabel Text="Irish" />
+                    </GdsCheckboxItem>
+                    <GdsCheckboxItem>
+                        <GdsInputCheckbox @bind-Value="model.IsOther" />
+                        <GdsCheckboxLabel Text="Citizen of another country" />
+                    </GdsCheckboxItem>
+                </GdsCheckboxes>
+            </GdsFieldsetGroup>
+        </GdsFormGroup>
+
+    @code{
+        private CheckboxesModel model = new();
+
+        public class CheckboxesModel
+        {
+            [GdsFieldErrorClass(GdsFieldTypes.Checkbox)]
+            public bool IsBritish { get; set; }
+
+            [GdsFieldErrorClass(GdsFieldTypes.Checkbox)]
+            public bool IsIrish { get; set; }
+
+            [GdsFieldErrorClass(GdsFieldTypes.Checkbox)]
+            public bool IsOther { get; set; }
+        }
+    }
+    """;
+    
     private CheckboxesModel model = new();
     private EditContext? editContext;
 

@@ -79,7 +79,79 @@
     </GdsTabPanel>
 </GdsTabs>
 
+<GdsDetails SummaryText="View code example">
+    <pre class="govuk-!-margin-0"><code>@TabsCodeExample</code></pre>
+</GdsDetails>
+
 @code {
+    private string TabsCodeExample = """
+    <GdsTabs Title="Contents">
+        <GdsTabPanel Id="past-day" Heading="Past day">
+            <GdsTable Items="PastDay">
+                <HeaderContent>
+                    <GdsTableTh>Case manager</GdsTableTh>
+                    <GdsTableTh Numeric="true">Cases opened</GdsTableTh>
+                    <GdsTableTh Numeric="true">Cases closed</GdsTableTh>
+                </HeaderContent>
+
+                <RowTemplate Context="item">
+                    <GdsTableTd Value="@item.CaseManager" />
+                    <GdsTableTd Value="@item.CasesOpened" Numeric="true" />
+                    <GdsTableTd Value="@item.CasesClosed" Numeric="true" />
+                </RowTemplate>
+            </GdsTable>
+        </GdsTabPanel>
+
+        <GdsTabPanel Id="past-week" Heading="Past week">
+            <GdsTable Items="PastWeek">
+                <HeaderContent>
+                    <GdsTableTh>Case manager</GdsTableTh>
+                    <GdsTableTh Numeric="true">Cases opened</GdsTableTh>
+                    <GdsTableTh Numeric="true">Cases closed</GdsTableTh>
+                </HeaderContent>
+
+                <RowTemplate Context="item">
+                    <GdsTableTd Value="@item.CaseManager" />
+                    <GdsTableTd Value="@item.CasesOpened" Numeric="true" />
+                    <GdsTableTd Value="@item.CasesClosed" Numeric="true" />
+                </RowTemplate>
+            </GdsTable>
+        </GdsTabPanel>
+
+        <GdsTabPanel Id="past-month" Heading="Past month">
+            <GdsTable Items="PastMonth">
+                <HeaderContent>
+                    <GdsTableTh>Case manager</GdsTableTh>
+                    <GdsTableTh Numeric="true">Cases opened</GdsTableTh>
+                    <GdsTableTh Numeric="true">Cases closed</GdsTableTh>
+                </HeaderContent>
+
+                <RowTemplate Context="item">
+                    <GdsTableTd Value="@item.CaseManager" />
+                    <GdsTableTd Value="@item.CasesOpened" Numeric="true" />
+                    <GdsTableTd Value="@item.CasesClosed" Numeric="true" />
+                </RowTemplate>
+            </GdsTable>
+        </GdsTabPanel>
+
+        <GdsTabPanel Id="past-year" Heading="Past year">
+            <GdsTable Items="PastYear">
+                <HeaderContent>
+                    <GdsTableTh>Case manager</GdsTableTh>
+                    <GdsTableTh Numeric="true">Cases opened</GdsTableTh>
+                    <GdsTableTh Numeric="true">Cases closed</GdsTableTh>
+                </HeaderContent>
+
+                <RowTemplate Context="item">
+                    <GdsTableTd Value="@item.CaseManager" />
+                    <GdsTableTd Value="@item.CasesOpened" Numeric="true" />
+                    <GdsTableTd Value="@item.CasesClosed" Numeric="true" />
+                </RowTemplate>
+          </GdsTable>
+        </GdsTabPanel>
+    </GdsTabs>
+    """;
+    
     private sealed record CaseManagerStats(string CaseManager, int CasesOpened, int CasesClosed);
 
     private static readonly IReadOnlyList<CaseManagerStats> PastDay =

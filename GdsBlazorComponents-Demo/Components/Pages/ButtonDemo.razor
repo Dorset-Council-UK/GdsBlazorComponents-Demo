@@ -13,29 +13,88 @@
 
 <GdsHeading Level="2">Examples</GdsHeading>
 
-<p class="govuk-body">
+<div class="govuk-body">
     <GdsButton />
-    <br />
+    <GdsDetails SummaryText="View code example">
+        <pre class="govuk-!-margin-0"><code>@ButtonCodeExample</code></pre>
+    </GdsDetails>
+
     <GdsButton Text="Save and continue" />
-    <br />
+    <GdsDetails SummaryText="View code example">
+        <pre class="govuk-!-margin-0"><code>@ButtonTextCodeExample</code></pre>
+    </GdsDetails>
+
     <GdsButton AdditionalCssClasses="govuk-button--secondary" Text="Find address" />
-    <br />
+    <GdsDetails SummaryText="View code example">
+        <pre class="govuk-!-margin-0"><code>@SecondaryButtonCodeExample</code></pre>
+    </GdsDetails>
+
     <GdsButton AdditionalCssClasses="govuk-button--warning" Text="Delete account" />
-    <br />
+    <GdsDetails SummaryText="View code example">
+        <pre class="govuk-!-margin-0"><code>@DeleteButtonCodeExample</code></pre>
+    </GdsDetails>
+
     <GdsButton disabled aria-disabled="true" Text="Disabled button" />
-    <br />
+    <GdsDetails SummaryText="View code example">
+        <pre class="govuk-!-margin-0"><code>@DisabledButtonCodeExample</code></pre>
+    </GdsDetails>
+
     <div style="background-color:rgb(29, 112, 184); padding:10px;">
         <GdsButton AdditionalCssClasses="govuk-button--inverse" Text="Create an account" />
     </div>
-    <br />
+    <GdsDetails SummaryText="View code example">
+        <pre class="govuk-!-margin-0"><code>@InverseButtonCodeExample</code></pre>
+    </GdsDetails>
+
     <GdsButton IsSubmit="false" OnClick="@OnSearch" Text="Search" /> <span id="result-body">@Result</span>
+    <GdsDetails SummaryText="View code example">
+        <pre class="govuk-!-margin-0"><code>@SearchButtonCodeExample</code></pre>
+    </GdsDetails>
 
-    <br />
-    The start button style is actually a styled link element so we have moved it to the start button component. Please head to <GdsLink Href="./start-button">start button</GdsLink> for information on this component.
-</p>
-
+    The start button style is a styled link element - head to <GdsLink Href="./start-button">start button</GdsLink> for information on this component.
+</div>
 
 @code{
+    private string ButtonCodeExample = """
+        <GdsButton />
+    """;
+
+    private string ButtonTextCodeExample = """
+        <GdsButton Text="Save and continue" />
+    """;
+
+    private string SecondaryButtonCodeExample = """
+        <GdsButton AdditionalCssClasses="govuk-button--secondary" Text="Find address" />
+    """;
+
+    private string DeleteButtonCodeExample = """
+        <GdsButton AdditionalCssClasses="govuk-button--warning" Text="Delete account" />
+    """;
+
+    private string DisabledButtonCodeExample = """
+        <GdsButton disabled aria-disabled="true" Text="Disabled button" />
+    """;
+
+    private string InverseButtonCodeExample = """
+        <div style="background-color:rgb(29, 112, 184); padding:10px;">
+            <GdsButton AdditionalCssClasses="govuk-button--inverse" Text="Create an account" />
+        </div>
+    """;
+
+    private string SearchButtonCodeExample = """
+        <GdsButton IsSubmit="false" OnClick="@OnSearch" Text="Search" /> <span id="result-body">@Result</span>
+        
+        @code{
+            private string Result = string.Empty;
+            private void OnSearch()
+            {
+                // Do something when the button is clicked
+                Result = "Search button clicked!";
+                StateHasChanged();
+            }
+        }
+    """;
+    
     private string Result = string.Empty;
     private void OnSearch()
     {

@@ -15,11 +15,28 @@
 <GdsHeading Level="3">Default label</GdsHeading>
 <GdsLabel For="first-name" Text="First name" />
 <InputText id="first-name" class="govuk-input" @bind-Value="firstName" />
+<GdsDetails SummaryText="View code example">
+    <pre class="govuk-!-margin-0"><code>@LabelCodeExample</code></pre>
+</GdsDetails>
 
 <GdsHeading Level="3" AdditionalCssClasses="govuk-!-margin-top-6">Label with Size</GdsHeading>
 <GdsLabel For="more-detail" Text="Can you provide more detail?" Size="GdsSize.Large" />
 <textarea class="govuk-textarea" id="more-detail" name="moreDetail" rows="5"></textarea>
+<GdsDetails SummaryText="View code example">
+    <pre class="govuk-!-margin-0"><code>@LabelWithSizeCodeExample</code></pre>
+</GdsDetails>
 
 @code{
+    private string LabelCodeExample = """
+    <GdsFormGroup>
+        <GdsLabel For="first-name" Text="First name" />
+        <InputText id="first-name" class="govuk-input" @bind-Value="firstName" />
+    </GdsFormGroup>
+    """;
+
+    private string LabelWithSizeCodeExample = """
+    <GdsLabel For="more-detail" Text="Can you provide more detail?" Size="GdsSize.Large" />
+    """;
+    
     string firstName = "";
 }

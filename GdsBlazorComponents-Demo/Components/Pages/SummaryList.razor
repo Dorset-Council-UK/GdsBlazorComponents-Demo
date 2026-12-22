@@ -51,6 +51,9 @@
                     </GdsSummaryListActions>
                 </GdsSummaryListRow>
             </GdsSummaryList>
+            <GdsDetails SummaryText="View code example">
+                <pre class="govuk-!-margin-0"><code>@SummaryListCodeExample</code></pre>
+            </GdsDetails>
 
             <GdsHeading Level="2">Example - No actions</GdsHeading>
 
@@ -71,6 +74,9 @@
                     </GdsSummaryListValue>
                 </GdsSummaryListRow>
             </GdsSummaryList>
+            <GdsDetails SummaryText="View code example">
+                <pre class="govuk-!-margin-0"><code>@SummaryListNoActionsCodeExample</code></pre>
+            </GdsDetails>
         </GdsGridColumn>
 
         <GdsGridColumn Width="GdsGridColumnWidth.OneQuarter">
@@ -100,6 +106,59 @@
 }
 
 @code {
+    private string SummaryListCodeExample = """
+    <GdsSummaryList NoBorder="false">
+        <GdsSummaryListRow NoActions>
+            <GdsSummaryListKey>Name</GdsSummaryListKey>
+            <GdsSummaryListValue>Sarah Phillips</GdsSummaryListValue>
+        </GdsSummaryListRow>
+        <GdsSummaryListRow>
+            <GdsSummaryListKey>Address</GdsSummaryListKey>
+            <GdsSummaryListValue>72 Guild Street<br>London<br>SE23 6FH</GdsSummaryListValue>
+            <GdsSummaryListActions>
+                <GdsLink Href="Your link">Change<span class="govuk-visually-hidden"> address</span></GdsLink>
+            </GdsSummaryListActions>
+        </GdsSummaryListRow>
+        <GdsSummaryListRow>
+            <GdsSummaryListKey>Contact details</GdsSummaryListKey>
+            <GdsSummaryListValue>
+                <p>07700 900457</p>
+                <p>sarah.phillips@example.com</p>
+            </GdsSummaryListValue>
+            <GdsSummaryListActions>
+                <GdsSummaryListActionsList>
+                    <GdsSummaryListActionsListItem>
+                        <GdsLink Href="Your link">Add<span class="govuk-visually-hidden"> contact details</span></GdsLink>
+                    </GdsSummaryListActionsListItem>
+                    <GdsSummaryListActionsListItem>
+                        <GdsLink Href="Your link">Change<span class="govuk-visually-hidden"> contact details</span></GdsLink>
+                    </GdsSummaryListActionsListItem>
+                </GdsSummaryListActionsList>
+            </GdsSummaryListActions>
+        </GdsSummaryListRow>
+    </GdsSummaryList>
+    """;
+
+    private string SummaryListNoActionsCodeExample = """
+    <GdsSummaryList NoBorder="false">
+        <GdsSummaryListRow>
+            <GdsSummaryListKey>Name</GdsSummaryListKey>
+            <GdsSummaryListValue>Sarah Phillips</GdsSummaryListValue>
+        </GdsSummaryListRow>
+        <GdsSummaryListRow>
+            <GdsSummaryListKey>Address</GdsSummaryListKey>
+            <GdsSummaryListValue>72 Guild Street<br>London<br>SE23 6FH</GdsSummaryListValue>
+        </GdsSummaryListRow>
+        <GdsSummaryListRow>
+            <GdsSummaryListKey>Contact details</GdsSummaryListKey>
+            <GdsSummaryListValue>
+                <p>07700 900457</p>
+                <p>sarah.phillips@example.com</p>
+            </GdsSummaryListValue>
+        </GdsSummaryListRow>
+    </GdsSummaryList>
+    """;
+    
     [Inject]
     private NavigationManager NavigationManager { get; set; } = default!;
 

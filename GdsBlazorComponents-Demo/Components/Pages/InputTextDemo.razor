@@ -46,8 +46,40 @@
     <GdsButton IsSubmit PreventDoubleClick Text="Validate" />
 </EditForm>
 
+<GdsDetails SummaryText="View code example">
+    <pre class="govuk-!-margin-0"><code>@InputTextCodeExample</code></pre>
+</GdsDetails>
 
 @code {
+
+    private string InputTextCodeExample = """
+        <GdsFormGroup>
+            <GdsLabel Text="Your name" />
+            <GdsErrorMessage />
+            <GdsInputText @bind-Value="model.FullName" class="govuk-input govuk-input--width-50" />
+        </GdsFormGroup>
+
+        <GdsFormGroup>
+            <GdsLabel Text="Email address" />
+            <GdsHint>We'll only use this to send you updates</GdsHint>
+            <GdsErrorMessage />
+            <GdsInputText @bind-Value="model.Email" class="govuk-input govuk-input--width-50" />
+        </GdsFormGroup>
+
+        <GdsFormGroup>
+            <GdsLabel Text="Phone number (optional)" />
+            <GdsHint>For international numbers include the country code</GdsHint>
+            <GdsErrorMessage />
+            <GdsInputText Id="phone-number" @bind-Value="model.PhoneNumber" class="govuk-input govuk-input--width-10" />
+        </GdsFormGroup>
+
+        <GdsFormGroup>
+            <GdsLabel Text="Postcode" />
+            <GdsErrorMessage />
+            <GdsInputText @bind-Value="model.Postcode" class="govuk-input govuk-input--width-10" />
+        </GdsFormGroup>
+    """;
+
     private InputTextModel model = new();
     private EditContext? editContext;
 

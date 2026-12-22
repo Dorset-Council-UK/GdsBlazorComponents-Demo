@@ -89,10 +89,42 @@
             <p class="govuk-body">Postcode: @model.Postcode</p>
         </div>
     }
+
+    <GdsDetails SummaryText="View code example">
+        <pre class="govuk-!-margin-0"><code>@FieldsetGroupCodeExample</code></pre>
+    </GdsDetails>
 </EditForm>
 
 
     @code {
+    private string FieldsetGroupCodeExample = """
+        <GdsFieldsetGroup>
+            <GdsFieldsetLegend Size="@model.LegendSize">
+                <GdsFieldsetHeading Level="2">What's your address?</GdsFieldsetHeading>
+            </GdsFieldsetLegend>
+            <GdsFormGroup>
+                <GdsLabel Text="Address Line 1" />
+                <GdsErrorMessage />
+                <GdsInputText @bind-Value="model.AddressLine1" class="govuk-input govuk-input--width-20" />
+            </GdsFormGroup>
+            <GdsFormGroup>
+                <GdsLabel Text="Address Line 2 (optional)" />
+                <GdsErrorMessage />
+                <GdsInputText @bind-Value="model.AddressLine2" class="govuk-input govuk-input--width-20" />
+            </GdsFormGroup>
+            <GdsFormGroup>
+                <GdsLabel Text="City" />
+                <GdsErrorMessage />
+                <GdsInputText @bind-Value="model.City" class="govuk-input govuk-input--width-20" />
+            </GdsFormGroup>
+            <GdsFormGroup>
+                <GdsLabel Text="Postcode" />
+                <GdsErrorMessage />
+                <GdsInputText @bind-Value="model.Postcode" class="govuk-input govuk-input--width-20" />
+            </GdsFormGroup>
+        </GdsFieldsetGroup> 
+    """;
+
     private FieldsetGroupModel model = new();
     private EditContext? editContext;
     private bool submitted;

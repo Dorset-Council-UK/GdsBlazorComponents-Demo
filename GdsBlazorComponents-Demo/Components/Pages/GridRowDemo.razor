@@ -27,3 +27,22 @@
 <p class="govuk-body govuk-!-margin-top-6">
     <strong>Note:</strong> The grid row layout in this demo page is shown within a border for demonstration purposes. 
 </p>
+
+<GdsDetails SummaryText="View code example">
+    <pre class="govuk-!-margin-0"><code>@GridViewCodeExample</code></pre>
+</GdsDetails>
+
+@code{
+    private string GridViewCodeExample = """
+    <GdsGridRow>
+        <GdsGridColumn Width="GdsGridColumnWidth.TwoThirds">
+            <GdsHeading Level="3" Size="GdsSize.ExtraLarge">Two-thirds column</GdsHeading>
+            <p class="govuk-body">This is a paragraph inside a two-thirds wide column</p>
+        </GdsGridColumn>
+        <GdsGridColumn Width="GdsGridColumnWidth.OneThird">
+            <GdsHeading Level="3" Size="GdsSize.Medium">One-third column</GdsHeading>
+            <p class="govuk-body">This is a paragraph inside a one-third wide column</p>
+        </GdsGridColumn>
+    </GdsGridRow>
+    """;
+}

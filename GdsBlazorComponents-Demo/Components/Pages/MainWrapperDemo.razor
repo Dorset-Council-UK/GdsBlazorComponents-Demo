@@ -39,7 +39,20 @@
     <strong>Note:</strong> The main wrapper layout in this demo page is shown within a border for demonstration purposes. 
 </p>
 
+<GdsDetails SummaryText="View code example">
+    <pre class="govuk-!-margin-0"><code>@MainWrapperCodeExample</code></pre>
+</GdsDetails>
+
 @code {
+    private string MainWrapperCodeExample = """
+    <GdsContainer>
+        <GdsMainWrapper AutoSpacing="@_model.AutoSpacing">
+            <GdsHeading Level="2">Main wrapper example</GdsHeading>
+            <p class="govuk-body">This is a paragraph inside a main wrapper</p>
+        </GdsMainWrapper>
+    </GdsContainer>
+    """;
+    
     private MainWrapperModel _model = new();
 
     private class MainWrapperModel
