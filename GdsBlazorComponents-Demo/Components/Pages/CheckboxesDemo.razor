@@ -291,6 +291,7 @@
     @code{
         private CheckboxesModel model = new();
         private EditContext? editContext;
+        private Dictionary<int, bool> SelectedContactPreferences { get; set; } = [];
 
         public enum ContactPreferencesEnum
         {
