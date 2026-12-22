@@ -10,7 +10,22 @@
     Use the skip link component to help keyboard-only users skip to the main content on a page.
 </p>
 
-<GdsHeading Level="2">Example</GdsHeading>
+<GdsHeading Level="2">Examples</GdsHeading>
+
+<GdsHeading Level="3">Example using Href</GdsHeading>
+<GdsDetails SummaryText="View code example">
+    <pre class="govuk-!-margin-0"><code>@HrefExample</code></pre>
+</GdsDetails>
+
+<GdsHeading Level="3">Example using Blazor ElementReference</GdsHeading>
+<GdsDetails SummaryText="View code example">
+    <pre class="govuk-!-margin-0"><code>@ElementReferenceExample</code></pre>
+</GdsDetails>
+
+<GdsHeading Level="3">Example using Blazor ElementReference with GdsMainWrapper</GdsHeading>
+<GdsDetails SummaryText="View code example">
+    <pre class="govuk-!-margin-0"><code>@ElementReferenceWithMainWrapperExample</code></pre>
+</GdsDetails>
 
 <p class="govuk-body">
     The skip link is already implemented at the top of every page in this demo application. 
@@ -23,7 +38,7 @@
     who navigate using a keyboard or screen reader.
 </p>
 
-<GdsHeading Level="3">How it works</GdsHeading>
+<GdsHeading Level="2">How it works</GdsHeading>
 
 <ol class="govuk-list govuk-list--number">
     <li>The skip link is visually hidden until it receives keyboard focus</li>
@@ -31,8 +46,51 @@
     <li>Pressing Enter activates the link and moves focus to the main content</li>
 </ol>
 
-<GdsHeading Level="3">Try it yourself</GdsHeading>
+<GdsHeading Level="2">Try it yourself</GdsHeading>
 
 <p class="govuk-body">
     <GdsLink Href="/">Go to the home page</GdsLink> and press Tab when it loads to see the skip link in action.
 </p>
+
+@code {
+    private readonly string HrefExample = """
+<GdsSkipLink Href="#main-content" />
+<GdsContainer>
+    <GdsMainWrapper id="main-content">
+        Content here
+    </GdsMainWrapper>
+</GdsContainer>
+""";
+
+    private readonly string ElementReferenceExample = """
+<GdsSkipLink OnClick="FocusMainContent" />
+<GdsContainer>
+    <main class="govuk-main-wrapper" role="main" @ref="_mainRef">
+        Content here
+    </main>
+</GdsContainer>
+@code {
+    private ElementReference _mainRef;
+    private async Task FocusMainContent(MouseEventArgs e)
+    {
+        await _mainRef.FocusAsync();
+    }
+}
+""";
+
+    private readonly string ElementReferenceWithMainWrapperExample = """
+<GdsSkipLink OnClick="FocusMainWrapperContent" />
+<GdsContainer>
+    <GdsMainWrapper @ref="_mainWrapperRef">
+        Content here
+    </GdsMainWrapper>
+</GdsContainer>
+@code {
+    private GdsMainWrapper _mainWrapperRef = default!;
+    private async Task FocusMainWrapperContent(MouseEventArgs e)
+    {
+        await _mainWrapperRef.Element.FocusAsync();
+    }
+}
+""";
+}
