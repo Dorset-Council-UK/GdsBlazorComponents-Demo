@@ -298,13 +298,11 @@
             [GdsFieldErrorClass(GdsFieldTypes.Input)]
             public string? EmailAddress { get; set; }
             
-            [Required(ErrorMessage = "Enter your email address")]
-            [EmailAddress(ErrorMessage = "Enter a valid email address")]
+            [Required(ErrorMessage = "Enter your phone number")]
             [GdsFieldErrorClass(GdsFieldTypes.Input)]
             public string? PhoneNumber { get; set; }
             
-            [Required(ErrorMessage = "Enter your email address")]
-            [EmailAddress(ErrorMessage = "Enter a valid email address")]
+            [Required(ErrorMessage = "Enter your mobile number")]
             [GdsFieldErrorClass(GdsFieldTypes.Input)]
             public string? MobileNumber { get; set; }
         }
@@ -365,13 +363,11 @@
         [GdsFieldErrorClass(GdsFieldTypes.Input)]
         public string? EmailAddress { get; set; }
 
-        [Required(ErrorMessage = "Enter your email address")]
-        [EmailAddress(ErrorMessage = "Enter a valid email address")]
+        [Required(ErrorMessage = "Enter your phone number")]
         [GdsFieldErrorClass(GdsFieldTypes.Input)]
         public string? PhoneNumber { get; set; }
 
-        [Required(ErrorMessage = "Enter your email address")]
-        [EmailAddress(ErrorMessage = "Enter a valid email address")]
+        [Required(ErrorMessage = "Enter your mobile number")]
         [GdsFieldErrorClass(GdsFieldTypes.Input)]
         public string? MobileNumber { get; set; }
     }
