@@ -79,13 +79,17 @@
 
 @code {
     private string PaginationCodeExample = """
-    <GdsPagination CurrentPage="@_model.CurrentPage"
-                           TotalPages="@_model.TotalPages"
-                           HrefGenerator="@(pageNumber => NavigationManager.Uri)"
-                           OnPageChanged="@OnPageChanged"
-                           PreviousLabel="@_previousLabel"
-                           NextLabel="@_nextLabel"
-                           BlockStyle="@_model.UseBlockStyle" />
+    <GdsPagination CurrentPage="7" TotalPages="42" HrefGenerator="PageHref" />
+
+    @code {
+        private string PageHref(int pageNumber)
+        {
+            return NavigationManager.GetUriWithQueryParameters(new Dictionary<string, object?>
+            {
+                ["page"] = pageNumber,
+            });
+        }
+    }
     """;
 
     [Inject]
