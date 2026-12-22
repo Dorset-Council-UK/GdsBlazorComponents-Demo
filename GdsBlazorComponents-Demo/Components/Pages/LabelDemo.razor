@@ -28,7 +28,10 @@
 
 @code{
     private string LabelCodeExample = """
-    <GdsLabel For="first-name" Text="First name" />
+    <GdsFormGroup>
+        <GdsLabel For="first-name" Text="First name" />
+        <InputText id="first-name" class="govuk-input" @bind-Value="firstName" />
+    </GdsFormGroup>
     """;
 
     private string LabelWithSizeCodeExample = """

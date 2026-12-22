@@ -31,10 +31,10 @@
         <GdsLabel Text="How much does it weigh?" />
         <GdsHint>Weight, in kilograms</GdsHint>
         <GdsErrorMessage />
-        <div class="govuk-input__wrapper">
+        <GdsInputWrapper>
             <GdsInputNumber @bind-Value=model.WeightText @bind-NumberValue=model.Weight class="govuk-input govuk-input--width-5" />
-            <div class="govuk-input__suffix" aria-hidden="true">kg</div>
-        </div>
+            <GdsInputSuffix>kg</GdsInputSuffix>
+        </GdsInputWrapper>
     </GdsFormGroup>
     <GdsDetails SummaryText="View code example">
         <pre class="govuk-!-margin-0"><code>@InputDecimalNumberWithSuffixCodeExample</code></pre>
@@ -45,10 +45,10 @@
         <GdsLabel Text="What is the amount?" />
         <GdsHint>Enter the amount in pounds</GdsHint>
         <GdsErrorMessage />
-        <div class="govuk-input__wrapper">
-            <div class="govuk-input__prefix" aria-hidden="true">£</div>
+        <GdsInputWrapper>
+            <GdsInputPrefix>£</GdsInputPrefix>
             <GdsInputNumber @bind-Value=model.AmountText @bind-NumberValue=model.Amount class="govuk-input govuk-input--width-5" />
-        </div>
+        </GdsInputWrapper>
     </GdsFormGroup>
     <GdsDetails SummaryText="View code example">
         <pre class="govuk-!-margin-0"><code>@InputDecimalNumberWithPrefixCodeExample</code></pre>
@@ -73,10 +73,10 @@
         <GdsLabel Text="How much does it weigh?" />
         <GdsHint>Weight, in kilograms</GdsHint>
         <GdsErrorMessage />
-        <div class="govuk-input__wrapper">
+        <GdsInputWrapper>
             <GdsInputNumber @bind-Value=model.WeightText @bind-NumberValue=model.Weight class="govuk-input govuk-input--width-5" />
-            <div class="govuk-input__suffix" aria-hidden="true">kg</div>
-        </div>
+            <GdsInputSuffix>kg</GdsInputSuffix>
+        </GdsInputWrapper>
     </GdsFormGroup>
     """;
 
@@ -85,10 +85,10 @@
         <GdsLabel Text="What is the amount?" />
         <GdsHint>Enter the amount in pounds</GdsHint>
         <GdsErrorMessage />
-        <div class="govuk-input__wrapper">
-            <div class="govuk-input__prefix" aria-hidden="true">£</div>
+        <GdsInputWrapper>
+            <GdsInputPrefix>£</GdsInputPrefix>
             <GdsInputNumber @bind-Value=model.AmountText @bind-NumberValue=model.Amount class="govuk-input govuk-input--width-5" />
-        </div>
+        </GdsInputWrapper>
     </GdsFormGroup>
     """;
 

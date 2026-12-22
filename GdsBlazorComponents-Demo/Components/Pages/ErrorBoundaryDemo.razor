@@ -25,8 +25,14 @@
 
 @code {
     private string ErrorBoundaryCodeExample = """
-    <GdsErrorBoundary ShowErrorMessage="@showErrorMessage" ShowHelpLink="@showHelpLink" ShowRetryButton="@showRetryButton">
-        <GdsButton IsSubmit="@false" PreventDoubleClick Text="Test boundary" OnClick="TestBoundary" />
+    //Simple example
+    <GdsErrorBoundary>
+        ...
+    </GdsErrorBoundary>
+    
+    // Show everything example
+    <GdsErrorBoundary ShowErrorMessage ShowHelpLink ShowRetryButton>
+        ...
     </GdsErrorBoundary>
     """;
     
